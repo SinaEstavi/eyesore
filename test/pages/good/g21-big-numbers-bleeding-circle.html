@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>How we build your kitchen</title>
+<style>
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font: 17px/1.6 system-ui,sans-serif;
+  color: #1a2433;
+  background: #fff;
+}
+.in {
+  position: relative;
+  z-index: 1;
+  max-width: 1040px;
+  margin: 0 auto;
+}
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: #143a4a;
+  color: #fff;
+  padding: 64px 16px;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  right: -140px;
+  top: -120px;
+  width: 380px;
+  height: 380px;
+  border-radius: 50%;
+  background: #1d4d61;
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  left: -90px;
+  bottom: -110px;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: #1a4658;
+}
+.hero h1 {
+  font-size: clamp(1.9rem,6vw,3.4rem);
+  line-height: 1.12;
+  margin: 0 0 12px;
+  max-width: 16ch;
+}
+.hero p {
+  margin: 0;
+  max-width: 50ch;
+  color: #e0edf1;
+}
+.steps {
+  padding: 48px 16px 24px;
+}
+.steps .in {
+  display: grid;
+  gap: 40px 36px;
+  grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+}
+.step {
+  position: relative;
+  padding-top: 58px;
+}
+.step .num {
+  position: absolute;
+  left: -4px;
+  top: -14px;
+  z-index: 0;
+  font: 800 120px/1 Georgia,serif;
+  color: #e4ecf1;
+  user-select: none;
+}
+.step h2 {
+  position: relative;
+  z-index: 1;
+  font-size: 1.35rem;
+  line-height: 1.3;
+  margin: 0 0 8px;
+}
+.step p {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  color: #3f4c5f;
+}
+.end {
+  position: relative;
+  overflow: hidden;
+  margin-top: 32px;
+  padding: 48px 16px;
+  background: #fbeedd;
+}
+.end::after {
+  content: "";
+  position: absolute;
+  right: -60px;
+  bottom: -130px;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: #f5ddbd;
+}
+.end h2 {
+  margin: 0 0 8px;
+  font-size: 1.5rem;
+}
+.end p {
+  margin: 0;
+  max-width: 56ch;
+  color: #47341d;
+}
+</style></head><body>
+<section class="hero"><div class="in"><h1>A kitchen that fits the way you cook</h1><p>We measure once in the morning and once in the evening, because the light tells us where the worktop should go.</p></div></section>
+<section class="steps"><div class="in"><article class="step"><span class="num" aria-hidden="true">1</span><h2>We watch you cook</h2><p>One meal, your own pans, no tidying up beforehand. We write down every step you take between sink and stove.</p></article><article class="step"><span class="num" aria-hidden="true">2</span><h2>We draw it full size</h2><p>The plan goes on your floor in tape. You walk through it for a week and move whatever feels wrong.</p></article><article class="step"><span class="num" aria-hidden="true">3</span><h2>We build and fit</h2><p>Everything is made in our own workshop. Fitting takes four days, and you keep a working tap all the way.</p></article></div></section>
+<section class="end"><div class="in"><h2>Good to know</h2><p>The first visit is free. We only take on two kitchens a month, so the waiting time is usually about ten weeks.</p></div></section>
+</body></html>

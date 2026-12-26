@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pine and Clay: stoneware</title>
+<style>
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font: 16px/1.6 system-ui,sans-serif;
+  color: #2a2320;
+  background: #fdfbf8;
+}
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px;
+  border-bottom: 1px solid #e6ddd4;
+  background: #fff;
+}
+.top strong {
+  font-size: 18px;
+  white-space: nowrap;
+}
+.btn {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 14px;
+  border: 1px solid #bfae9f;
+  border-radius: 8px;
+  background: #fff;
+  color: #2a2320;
+  font: 600 15px/1 system-ui,sans-serif;
+  cursor: pointer;
+}
+.drawer {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  width: 280px;
+  max-width: 86vw;
+  background: #fff;
+  padding: 20px;
+  z-index: 50;
+  overflow-y: auto;
+  transition: transform .25s ease;
+}
+.drawer-left {
+  left: 0;
+  transform: translateX(-100%);
+}
+.drawer-right {
+  right: 0;
+  transform: translateX(100%);
+}
+.drawer.open {
+  transform: none;
+  box-shadow: 0 0 40px rgba(42,35,32,.3);
+}
+.drawer h2 {
+  margin: 0 0 12px;
+  font-size: 1.2rem;
+}
+.drawer ul {
+  list-style: none;
+  margin: 0 0 20px;
+  padding: 0;
+}
+.drawer a {
+  display: block;
+  padding: 11px 0;
+  color: #2a2320;
+  text-decoration: none;
+  border-bottom: 1px solid #eee5dc;
+}
+main {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 36px 16px 60px;
+}
+h1 {
+  font-size: clamp(1.75rem,5vw,2.8rem);
+  line-height: 1.15;
+  margin: 0 0 12px;
+  max-width: 18ch;
+}
+.lead {
+  max-width: 58ch;
+  color: #5b4d45;
+  margin: 0 0 32px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+  gap: 20px;
+}
+.item {
+  background: #fff;
+  border: 1px solid #e6ddd4;
+  border-radius: 12px;
+  padding: 16px;
+}
+.item svg {
+  display: block;
+  width: 100%;
+  height: 150px;
+  border-radius: 8px;
+  background: #f1e8de;
+}
+.item h3 {
+  margin: 14px 0 4px;
+  font-size: 1.05rem;
+}
+.item p {
+  margin: 0;
+  color: #5b4d45;
+}
+</style></head><body>
+<header class="top"><button class="btn" type="button" data-open="menu">Menu</button><strong>Pine &amp; Clay</strong><button class="btn" type="button" data-open="cart">Cart</button></header>
+<aside class="drawer drawer-left" id="menu" aria-hidden="true" inert><h2>Shop</h2><ul><li><a href="#">Mugs and cups</a></li><li><a href="#">Bowls</a></li><li><a href="#">Vases</a></li><li><a href="#">Seconds and samples</a></li></ul><button class="btn" type="button" data-close>Close menu</button></aside>
+<aside class="drawer drawer-right" id="cart" aria-label="Cart" inert><h2>Your cart</h2><ul><li><a href="#">Speckled mug, one piece</a></li><li><a href="#">Low bowl, two pieces</a></li></ul><button class="btn" type="button" data-close>Close cart</button></aside>
+<main><h1>Stoneware for slow mornings</h1><p class="lead">Thrown by hand in small batches, glazed in four colours and fired twice. Each piece goes in the dishwasher and comes out the same.</p>
+<div class="grid">
+<article class="item"><svg viewBox="0 0 200 150" aria-hidden="true"><rect x="65" y="45" width="60" height="65" rx="8" fill="#a4632f"/><path d="M125 58q28 0 28 20t-28 20" fill="none" stroke="#a4632f" stroke-width="9"/></svg><h3>Speckled mug</h3><p>300 ml, from £18</p></article>
+<article class="item"><svg viewBox="0 0 200 150" aria-hidden="true"><path d="M45 65h110q-6 48-55 48T45 65z" fill="#4e6b5c"/></svg><h3>Low bowl</h3><p>18 cm, from £24</p></article>
+<article class="item"><svg viewBox="0 0 200 150" aria-hidden="true"><path d="M85 30h30v22q22 14 22 38 0 28-37 28T63 90q0-24 22-38z" fill="#3e5273"/></svg><h3>Bud vase</h3><p>14 cm, from £21</p></article>
+</div></main>
+<script>
+document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{const d=document.getElementById(b.dataset.open);d.classList.add('open');d.removeAttribute('aria-hidden');d.inert=false});
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{const d=b.closest('.drawer');d.classList.remove('open');d.inert=true});
+</script></body></html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Northside Street Food Festival</title>
+<style>
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font: 17px/1.6 system-ui,sans-serif;
+  color: #2a1330;
+  background: #fff7ec;
+}
+.hero {
+  padding: 56px 16px 44px;
+  text-align: center;
+}
+.hero h1 {
+  font-size: clamp(2rem,8vw,4.4rem);
+  line-height: 1.05;
+  letter-spacing: -.02em;
+  margin: 0 auto 14px;
+  max-width: 14ch;
+}
+.hero p {
+  margin: 0 auto;
+  max-width: 46ch;
+  color: #5a4060;
+}
+.ticker {
+  overflow: hidden;
+  background: #2a1330;
+  color: #ffe9c7;
+  padding: 14px 0;
+  white-space: nowrap;
+}
+.track {
+  display: inline-flex;
+  animation: run 40s linear infinite;
+}
+.track ul {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.track li {
+  padding: 0 22px;
+  font-weight: 700;
+  font-size: 18px;
+  position: relative;
+}
+.track li::after {
+  content: "";
+  position: absolute;
+  right: -4px;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  margin-top: -4px;
+  border-radius: 50%;
+  background: #ff8f3f;
+}
+.ticker:hover .track {
+  animation-play-state: paused;
+}
+@keyframes run {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  .track {
+    animation: none;
+  }
+}
+.days {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 44px 16px 60px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(240px,1fr));
+  gap: 20px;
+}
+.day {
+  background: #fff;
+  border: 2px solid #2a1330;
+  border-radius: 18px;
+  padding: 20px;
+}
+.day h2 {
+  margin: 0 0 6px;
+  font-size: 1.25rem;
+}
+.day p {
+  margin: 0;
+  color: #5a4060;
+}
+</style></head><body>
+<section class="hero"><h1>Eat your way down one street</h1><p>Thirty-one kitchens, two stages and long tables in the middle of the road. Entry is free, and dogs are welcome.</p></section>
+<div class="ticker"><div class="track"><ul><li>Sichuan dumplings</li><li>Wood-fired flatbread</li><li>Smoked aubergine</li><li>Oysters and lemon</li><li>Jollof rice</li><li>Churros with sea salt</li><li>Pickled everything</li><li>Mango ice</li></ul><ul aria-hidden="true"><li>Sichuan dumplings</li><li>Wood-fired flatbread</li><li>Smoked aubergine</li><li>Oysters and lemon</li><li>Jollof rice</li><li>Churros with sea salt</li><li>Pickled everything</li><li>Mango ice</li></ul></div></div>
+<main class="days"><section class="day"><h2>Friday</h2><p>Kitchens open at five. The brass band walks the street at eight and stops wherever there is applause.</p></section><section class="day"><h2>Saturday</h2><p>Open from noon until midnight. Children cook with Chef Amara at two, by the fountain.</p></section><section class="day"><h2>Sunday</h2><p>Late breakfast from ten. Everything left at six is sold at half price for the food bank.</p></section></main>
+</body></html>

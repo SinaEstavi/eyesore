@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Paper Studio lessons</title>
+<style>
+@layer reset, base, parts;
+@layer reset { *,*::before,*::after{box-sizing:border-box} h1,h2,h3,p,ul{margin:0;padding:0} }
+@layer base {
+  body { margin:0; font:16px/1.5 "Helvetica Neue",Arial,sans-serif; color:#1c2430; background:#fff; }
+  .wrap { max-width:1120px; margin:0 auto; padding:0 20px; }
+}
+@layer parts {
+  .masthead { padding:28px 0 18px; }
+  .masthead h1 { font-size:30px; line-height:1.2; margin-bottom:8px; }
+  .lessons { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:20px; padding-bottom:32px; }
+  .lesson { position:relative; aspect-ratio:16/9; overflow:hidden; border-radius:10px; background:#23405c; }
+  .lesson--plum { background:#4b2850; }
+  .lesson--moss { background:#2c4a2f; }
+  .lesson__play {
+    position:absolute; top:50%; left:50%; width:48px; height:48px; margin:-24px 0 0 -24px;
+    border:0; border-radius:50%; background:#fff; color:#1c2430; font-size:18px; line-height:48px; padding:0; cursor:pointer;
+  }
+  .lesson__caption {
+    position:absolute;
+    top:0;
+    right:0;
+    bottom:0;
+    left:0;
+    display:flex;
+    align-items:flex-end;
+    padding:10px 12px;
+    color:#fff;
+    font-size:15px;
+    background:linear-gradient(transparent 60%, rgba(0,0,0,.45));
+  }
+  .plan { background:#eef2f6; padding:28px 0; }
+  .plan li { margin:8px 0 8px 20px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="masthead"><h1>Paper Studio</h1><p>Short folding lessons for a rainy afternoon. All you need is one square sheet.</p></header>
+  <section class="lessons">
+    <div class="lesson"><button class="lesson__play" aria-label="Play Folding a crane">&#9654;</button><div class="lesson__caption">Folding a crane</div></div>
+    <div class="lesson lesson--plum"><button class="lesson__play" aria-label="Play The paper boat">&#9654;</button><div class="lesson__caption">The paper boat</div></div>
+    <div class="lesson lesson--moss"><button class="lesson__play" aria-label="Play A jumping frog">&#9654;</button><div class="lesson__caption">A jumping frog</div></div>
+  </section>
+</div>
+<section class="plan"><div class="wrap"><h2>Your four-week plan</h2><ul><li>Week one: valley and mountain folds</li><li>Week two: animals that stand up</li><li>Week three: boxes with lids</li><li>Week four: your own design</li></ul></div></section>
+</body>
+</html>

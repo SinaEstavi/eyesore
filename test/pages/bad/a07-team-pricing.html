@@ -1,0 +1,114 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Plans and prices</title><style>
+:root {
+  --blue: #1d4ed8;
+  --ink: #172033;
+  --line: #d3daea;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font: 16px/1.5 Arial,Helvetica,sans-serif;
+  color: var(--ink);
+  background: #f8faff;
+}
+main {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 44px 20px;
+}
+.intro {
+  text-align: center;
+  margin-bottom: 32px;
+}
+.intro h1 {
+  margin: 0 0 8px;
+  font-size: 34px;
+  line-height: 1.2;
+}
+.intro p {
+  margin: 0;
+  color: #46536e;
+}
+.plans {
+  display: grid;
+  gap: 20px;
+}
+.plan {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 24px;
+}
+.plan h2 {
+  margin: 0 0 4px;
+  font-size: 22px;
+}
+.price {
+  margin: 0 0 14px;
+  font-size: 30px;
+  font-weight: 700;
+}
+.price small {
+  font-size: 15px;
+  font-weight: 400;
+  color: #46536e;
+}
+.plan ul {
+  margin: 0 0 20px;
+  padding-left: 20px;
+}
+.plan li {
+  margin-bottom: 6px;
+}
+.plan .buy {
+  margin-top: auto;
+  padding: 13px;
+  border-radius: 8px;
+  border: 1px solid var(--blue);
+  color: var(--blue);
+  text-align: center;
+  font-weight: 700;
+  text-decoration: none;
+}
+.plan.star {
+  border: 2px solid var(--blue);
+}
+.plan.star .buy {
+  background: var(--blue);
+  color: #fff;
+}
+.badge {
+  align-self: flex-start;
+  width: 92px;
+  margin-bottom: 12px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #dbe6ff;
+  color: #17358f;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.faq {
+  margin-top: 44px;
+}
+.faq h2 {
+  margin: 0 0 6px;
+  font-size: 22px;
+}
+@media (min-width:860px) {
+  .plans {
+    grid-template-columns: repeat(3,1fr);
+  }
+}
+</style></head><body><main>
+<div class="intro"><h1>One tool, three sizes</h1><p>Change or cancel whenever you like. Prices are per person.</p></div>
+<div class="plans"><section class="plan"><h2>Solo</h2><p class="price">£0 <small>for ever</small></p><ul><li>Three projects</li><li>One gigabyte of files</li><li>Help from the community</li></ul><a class="buy" href="#">Start for free</a></section>
+<section class="plan star"><span class="badge">Best for growing teams</span><h2>Studio</h2><p class="price">£11 <small>a month</small></p><ul><li>Unlimited projects</li><li>Shared calendars</li><li>Replies within a day</li></ul><a class="buy" href="#">Try it for 30 days</a></section>
+<section class="plan"><h2>Company</h2><p class="price">£24 <small>a month</small></p><ul><li>Single sign-on</li><li>Audit history</li><li>A named contact</li></ul><a class="buy" href="#">Talk to us</a></section></div>
+<section class="faq"><h2>Can I move between plans?</h2><p>Yes. We charge or refund the difference for the rest of the month, and nothing in your projects changes.</p></section>
+</main></body></html>

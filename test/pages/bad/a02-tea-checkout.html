@@ -1,0 +1,120 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Checkout - Leaf and Kettle</title><style>
+:root {
+  --green: #1f5f4a;
+  --line: #d8ddd6;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font: 16px/1.5 Arial,Helvetica,sans-serif;
+  color: #22302a;
+  background: #f7f8f5;
+}
+header {
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+  padding: 16px 20px;
+  text-align: center;
+  font-weight: 700;
+}
+.checkout {
+  display: grid;
+  gap: 24px;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 28px 20px;
+}
+.box {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 20px;
+}
+.box h1,.box h2 {
+  margin: 0 0 16px;
+  font-size: 21px;
+  line-height: 1.3;
+}
+.field {
+  margin-bottom: 16px;
+}
+.field label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 700;
+  font-size: 15px;
+}
+.field input {
+  width: 100%;
+  height: 46px;
+  padding: 0 12px;
+  border: 1px solid #7d8a83;
+  border-radius: 8px;
+  font: inherit;
+}
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.lines {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+}
+.lines li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+.total {
+  display: flex;
+  justify-content: space-between;
+  font-size: 19px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+.pay {
+  display: block;
+  width: 100%;
+  padding: 15px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--green);
+  color: #fff;
+  font: 700 16px/24px Arial,sans-serif;
+  cursor: pointer;
+}
+.secure {
+  position: relative;
+  margin: 0;
+  padding-top: 62px;
+  font-size: 14px;
+  color: #4c5a53;
+  text-align: center;
+}
+.box .secure {
+  margin-top: -48px;
+}
+footer {
+  padding: 20px;
+  text-align: center;
+  font-size: 14px;
+  color: #4c5a53;
+}
+@media (min-width:820px) {
+  .checkout {
+    grid-template-columns: 3fr 2fr;
+    align-items: start;
+  }
+}
+</style></head><body>
+<header>Leaf and Kettle</header>
+<main class="checkout"><section class="box"><h1>Delivery details</h1><div class="field"><label for="n">Full name</label><input id="n" autocomplete="name"></div><div class="field"><label for="a">Street address</label><input id="a"></div><div class="pair"><div class="field"><label for="c">City</label><input id="c"></div><div class="field"><label for="p">Postcode</label><input id="p"></div></div><div class="field"><label for="e">Email</label><input id="e" type="email"></div></section>
+<aside class="box"><h2>Your order</h2><ul class="lines"><li><span>Smoky breakfast tea, 250 g</span><span>£9.50</span></li><li><span>Cast iron kettle</span><span>£64.00</span></li><li><span>Delivery</span><span>£3.95</span></li></ul><div class="total"><span>Total</span><span>£77.45</span></div><button class="pay" type="button">Place order</button><p class="secure">You can cancel free of charge until we pack your parcel.</p></aside></main>
+<footer>Questions? Call 020 7946 0110 on weekdays.</footer>
+</body></html>

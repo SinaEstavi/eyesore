@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Book a table: Osteria Lume</title>
+<style>
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font: 16px/1.55 system-ui,sans-serif;
+  color: #2b1f1a;
+  background: #f8f1e9;
+}
+main {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 36px 16px 60px;
+}
+h1 {
+  font-size: clamp(1.7rem,6vw,2.4rem);
+  line-height: 1.2;
+  margin: 0 0 8px;
+}
+.lead {
+  margin: 0 0 24px;
+  color: #614c42;
+}
+form {
+  background: #fff;
+  border: 1px solid #e2d3c4;
+  border-radius: 16px;
+  padding: 22px 18px;
+}
+.field {
+  position: relative;
+  margin-bottom: 18px;
+}
+.field input {
+  width: 100%;
+  height: 58px;
+  padding: 22px 14px 6px;
+  border: 1px solid #a58b7a;
+  border-radius: 10px;
+  background: #fff;
+  color: inherit;
+  font: 16px/1.4 system-ui,sans-serif;
+}
+.field input:focus {
+  outline: 3px solid #f0b99a;
+  border-color: #8f3b16;
+}
+.field label {
+  position: absolute;
+  left: 15px;
+  top: 18px;
+  color: #614c42;
+  line-height: 22px;
+  pointer-events: none;
+  transition: .15s;
+  transform-origin: 0 0;
+}
+.field input:focus+label,.field input:not(:placeholder-shown)+label {
+  transform: translateY(-12px) scale(.8);
+}
+.search {
+  position: relative;
+  margin-bottom: 18px;
+}
+.search svg {
+  position: absolute;
+  left: 14px;
+  top: 14px;
+  width: 20px;
+  height: 20px;
+  color: #614c42;
+  pointer-events: none;
+}
+.search input {
+  width: 100%;
+  height: 48px;
+  padding: 0 14px 0 44px;
+  border: 1px solid #a58b7a;
+  border-radius: 10px;
+  font: inherit;
+  color: inherit;
+  background: #fff;
+}
+.search input::placeholder {
+  color: #6b564b;
+}
+.check {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 8px 0;
+  cursor: pointer;
+}
+.check input {
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.check .box {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border: 2px solid #8f3b16;
+  border-radius: 6px;
+  background: #fff;
+  display: grid;
+  place-items: center;
+}
+.check .box::after {
+  content: "";
+  width: 6px;
+  height: 11px;
+  border: solid #fff;
+  border-width: 0 2.5px 2.5px 0;
+  transform: translateY(-1px) rotate(45deg);
+  opacity: 0;
+}
+.check input:checked+.box {
+  background: #8f3b16;
+}
+.check input:checked+.box::after {
+  opacity: 1;
+}
+.check input:focus-visible+.box {
+  outline: 3px solid #f0b99a;
+  outline-offset: 2px;
+}
+.send {
+  width: 100%;
+  min-height: 50px;
+  margin-top: 16px;
+  border: 0;
+  border-radius: 10px;
+  background: #8f3b16;
+  color: #fff;
+  font: 700 16px/1 system-ui,sans-serif;
+  cursor: pointer;
+}
+</style></head><body><main><h1>Book a table</h1><p class="lead">Dinner from Wednesday to Sunday. For more than eight people, please call us instead.</p>
+<form onsubmit="return false"><div class="field"><input id="n" type="text" placeholder=" " value="Giulia Ferrante" autocomplete="off"><label for="n">Full name</label></div>
+<div class="field"><input id="p" type="tel" placeholder=" " autocomplete="off"><label for="p">Phone number</label></div>
+<div class="search"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg><input type="search" aria-label="Find a dish you want us to keep" placeholder="Find a dish to reserve"></div>
+<label class="check"><input type="checkbox" checked><span class="box"></span><span>We would like a table outside if the evening is dry</span></label>
+<label class="check"><input type="checkbox"><span class="box"></span><span>Someone at the table has a food allergy</span></label>
+<button class="send" type="submit">Ask for a table</button></form></main></body></html>

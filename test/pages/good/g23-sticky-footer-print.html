@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Receipt 2048: Fern Bicycle Repair</title>
+<style>
+* {
+  box-sizing: border-box;
+}
+html {
+  height: 100%;
+}
+body {
+  margin: 0;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  font: 16px/1.6 system-ui,sans-serif;
+  color: #202a25;
+  background: #f4f7f5;
+}
+header {
+  background: #fff;
+  border-bottom: 1px solid #d3ddd7;
+}
+.in {
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+header .in {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 64px;
+}
+header strong {
+  font-size: 17px;
+}
+button {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid #1e6044;
+  border-radius: 8px;
+  background: #1e6044;
+  color: #fff;
+  font: 600 15px/1 system-ui,sans-serif;
+  cursor: pointer;
+}
+main {
+  flex: 1 0 auto;
+  padding-top: 32px!important;
+  padding-bottom: 40px!important;
+}
+h1 {
+  font-size: clamp(1.5rem,5vw,2rem);
+  line-height: 1.25;
+  margin: 0 0 6px;
+}
+.lead {
+  margin: 0 0 20px;
+  color: #4b5a52;
+}
+.lines {
+  list-style: none;
+  margin: 0;
+  padding: 4px 16px;
+  background: #fff;
+  border: 1px solid #d3ddd7;
+  border-radius: 12px;
+}
+.lines li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+  border-top: 1px solid #e5ece8;
+}
+.lines li:first-child {
+  border-top: 0;
+}
+.lines li:last-child {
+  font-weight: 700;
+}
+.lines span:last-child {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+}
+.print-only {
+  display: none;
+}
+footer {
+  flex: none;
+  background: #1c2b24;
+  color: #dfeae4;
+  padding: 20px 0;
+  font-size: 15px;
+}
+footer p {
+  margin: 0;
+}
+@media print {
+  header button,footer {
+    display: none;
+  }
+  .print-only {
+    display: block;
+    margin-top: 40px;
+  }
+  body {
+    background: #fff;
+  }
+  .lines {
+    border-color: #000;
+  }
+}
+</style></head><body>
+<header><div class="in"><strong>Fern Bicycle Repair</strong><button type="button" onclick="print()">Print</button></div></header>
+<main class="in"><h1>Receipt 2048</h1><p class="lead">Paid in the shop on 12 May. Thank you, and keep the chain dry.</p><ul class="lines"><li><span>New brake pads, front and rear</span><span>£24.00</span></li><li><span>Gear adjustment</span><span>£15.00</span></li><li><span>Chain, nine speed</span><span>£19.50</span></li><li><span>Total</span><span>£58.50</span></li></ul>
+<div class="print-only"><p>Signature of the mechanic: ______________________________</p><p>Fern Bicycle Repair, 4 Canal Yard. Keep this page for the six month guarantee.</p></div></main>
+<footer><div class="in"><p>Open Tuesday to Saturday, 9 to 17</p></div></footer>
+</body></html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Library refit - Plotline</title><style>
+:root {
+  --brand: #7a1f5c;
+  --line: #ded3da;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font: 15px/1.5 Arial,Helvetica,sans-serif;
+  color: #2a1f27;
+  background: #faf7f9;
+}
+.bar {
+  padding: 14px 20px;
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+  font-weight: 700;
+}
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px 20px;
+}
+h1 {
+  margin: 0 0 4px;
+  font-size: 28px;
+}
+.sub {
+  margin: 0 0 18px;
+  color: #66545f;
+}
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.tab {
+  padding: 10px 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  color: #2a1f27;
+  text-align: center;
+  text-decoration: none;
+}
+.tabs .tab {
+  min-width: 142px;
+}
+.tab.on {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #fff;
+}
+.grid {
+  display: grid;
+  gap: 16px;
+}
+.card {
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+}
+.card h2 {
+  margin: 0 0 6px;
+  font-size: 18px;
+}
+.card p {
+  margin: 0;
+}
+.track {
+  height: 10px;
+  margin-top: 12px;
+  border-radius: 5px;
+  background: #eadfe6;
+}
+.track i {
+  display: block;
+  width: 62%;
+  height: 10px;
+  border-radius: 5px;
+  background: var(--brand);
+}
+@media (max-width:640px) {
+  .tabs {
+    flex-direction: column;
+  }
+}
+@media (min-width:800px) {
+  .grid {
+    grid-template-columns: repeat(3,1fr);
+  }
+}
+</style></head><body><div class="bar">Plotline</div><main><h1>Library refit</h1><p class="sub">Due 30 September, led by Oona Marsh</p>
+<nav class="tabs"><a class="tab on" href="#">Overview</a><a class="tab" href="#">Timeline</a><a class="tab" href="#">Files</a><a class="tab" href="#">Budget</a><a class="tab" href="#">People</a></nav>
+<section class="grid"><article class="card"><h2>Progress</h2><p>Shelving is up on two floors. Lighting starts on Monday.</p><div class="track"><i></i></div></article><article class="card"><h2>Next decision</h2><p>Choose the carpet for the reading room before Friday noon.</p></article><article class="card"><h2>At risk</h2><p>The lift inspection has been moved twice. Ask for a fixed date.</p></article></section></main></body></html>

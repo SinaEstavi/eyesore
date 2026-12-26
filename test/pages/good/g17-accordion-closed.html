@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Questions about your parcel</title>
+<style>
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font: 16px/1.6 system-ui,sans-serif;
+  color: #1b2130;
+  background: #fff;
+}
+main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 40px 16px 64px;
+}
+h1 {
+  font-size: clamp(1.7rem,5vw,2.5rem);
+  line-height: 1.2;
+  margin: 0 0 8px;
+}
+.lead {
+  margin: 0 0 28px;
+  color: #4d566b;
+}
+.acc {
+  border-top: 1px solid #cdd3e0;
+}
+.item {
+  border-bottom: 1px solid #cdd3e0;
+}
+.item h2 {
+  margin: 0;
+  font-size: 1rem;
+}
+.item button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  min-height: 56px;
+  padding: 12px 4px;
+  border: 0;
+  background: none;
+  color: #1b2130;
+  font: 600 17px/1.4 system-ui,sans-serif;
+  text-align: left;
+  cursor: pointer;
+}
+.item button svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  transition: transform .2s;
+}
+.item button[aria-expanded=true] svg {
+  transform: rotate(180deg);
+}
+.panel {
+  height: 0;
+  overflow: hidden;
+}
+.panel.open {
+  height: auto;
+}
+.panel p {
+  margin: 0;
+  padding: 0 4px 18px;
+  color: #3d465a;
+  max-width: 62ch;
+}
+.help {
+  margin-top: 32px;
+  padding: 20px;
+  border-radius: 14px;
+  background: #edf2ff;
+}
+.help p {
+  margin: 0;
+}
+</style></head><body><main><h1>Questions about your parcel</h1><p class="lead">The four things people ask us most often, answered by the team that packs the boxes.</p>
+<div class="acc">
+<section class="item"><h2><button type="button" aria-expanded="true" aria-controls="p1">When will it arrive?<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6l6 6 6-6"/></svg></button></h2><div class="panel open" id="p1"><p>Orders placed before two in the afternoon leave the same day. Most parcels arrive within two working days, and islands take one day more.</p></div></section>
+<section class="item"><h2><button type="button" aria-expanded="false" aria-controls="p2">Can I change the address after ordering?<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6l6 6 6-6"/></svg></button></h2><div class="panel" id="p2"><p>Yes, as long as the label is not printed. Open your order, choose the new address and save. If the button is grey, the parcel is already on its way.</p></div></section>
+<section class="item"><h2><button type="button" aria-expanded="false" aria-controls="p3">What if something is broken?<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6l6 6 6-6"/></svg></button></h2><div class="panel" id="p3"><p>Send us one photo of the item and one of the box. We ship a new one the same day, and you do not have to send anything back.</p></div></section>
+<section class="item"><h2><button type="button" aria-expanded="false" aria-controls="p4">How do returns work?<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6l6 6 6-6"/></svg></button></h2><div class="panel" id="p4"><p>You have thirty days. Put the item in any box, stick on the label from your account and leave it at a parcel shop.</p></div></section>
+</div><aside class="help"><p>Still stuck? Our phone line is open on weekdays from nine to five, and a person answers it.</p></aside></main>
+<script>document.querySelectorAll('.item button').forEach(b=>b.addEventListener('click',()=>{const on=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',String(!on));document.getElementById(b.getAttribute('aria-controls')).classList.toggle('open',!on)}))</script>
+</body></html>

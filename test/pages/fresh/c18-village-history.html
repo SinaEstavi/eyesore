@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Village history</title>
+<style>
+:root { --text: #2a2420; --rule: #bfae98; }
+*, ::before, ::after { box-sizing: border-box; }
+body { margin: 0; color: var(--text); background: #fbf8f3; font-family: "Book Antiqua", Georgia, serif; font-size: 16px; line-height: 1.6; }
+.sheet { max-width: 1100px; margin: 0 auto; padding: 32px 20px; }
+.sheet h1 { margin: 0 0 6px; font-size: 32px; line-height: 1.2; }
+.sheet .date { margin: 0 0 20px; color: #5f5248; }
+.story {
+  column-count: 5;
+  column-gap: 16px;
+  overflow-wrap: anywhere;
+  border-top: 2px solid var(--rule);
+  padding-top: 16px;
+}
+.story p { margin: 0 0 12px; }
+.sources { margin-top: 28px; padding: 18px; background: #efe7da; border-radius: 6px; }
+.sources h2 { margin: 0 0 8px; font-size: 19px; }
+.sources ul { margin: 0; padding-left: 20px; }
+@supports (text-wrap: balance) { .sheet h1 { text-wrap: balance; } }
+</style>
+</head>
+<body>
+<main class="sheet">
+  <h1>How the village got its bridge</h1>
+  <p class="date">Told by the archive group</p>
+  <div class="story">
+    <p>Until 1862 the only way over the river was a flat boat pulled along a chain. In spring the water rose and the boat stayed on the bank for weeks.</p>
+    <p>The miller offered to pay for the stones if the village would carry them. It took two summers, forty carts and one broken leg.</p>
+    <p>On the day it opened the first to cross was a goose. The priest called it a good sign, and the goose lived to be very old.</p>
+  </div>
+  <section class="sources"><h2>Sources</h2><ul><li>Parish book, second volume</li><li>Letters of the miller's wife</li><li>One photograph, slightly burnt</li></ul></section>
+</main>
+</body>
+</html>

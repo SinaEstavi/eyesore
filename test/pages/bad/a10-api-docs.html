@@ -1,0 +1,87 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>List parcels - Parcelbird API</title><style>
+:root {
+  --link: #1a56a8;
+  --line: #d6dce5;
+  --code: #f3f5f8;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font: 16px/1.6 Arial,Helvetica,sans-serif;
+  color: #1f2733;
+  background: #fff;
+}
+.bar {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--line);
+  font-weight: 700;
+}
+.docs {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  gap: 24px;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+.toc a {
+  display: block;
+  padding: 6px 0;
+  color: var(--link);
+  text-decoration: none;
+}
+h1 {
+  margin: 0 0 8px;
+  font-size: 30px;
+  line-height: 1.25;
+}
+h2 {
+  margin: 28px 0 8px;
+  font-size: 21px;
+}
+p {
+  margin: 0 0 14px;
+}
+code {
+  font: 14px/1.5 Menlo,Consolas,monospace;
+}
+pre {
+  margin: 0 0 16px;
+  padding: 14px;
+  overflow-x: auto;
+  border-radius: 8px;
+  background: var(--code);
+}
+.params {
+  width: 100%;
+  min-width: 600px;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+.params th,.params td {
+  padding: 8px 10px 8px 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+.note {
+  padding: 14px 16px;
+  border-left: 4px solid var(--link);
+  background: #eef4fc;
+}
+.note p {
+  margin: 0;
+}
+@media (min-width:900px) {
+  .docs {
+    grid-template-columns: 200px minmax(0,1fr);
+    gap: 40px;
+  }
+}
+</style></head><body><div class="bar">Parcelbird API</div><div class="docs">
+<nav class="toc"><a href="#">Getting started</a><a href="#">Parcels</a><a href="#">Labels</a><a href="#">Errors</a></nav>
+<main><h1>List parcels</h1><p>Returns the parcels in your account, newest first. Results come in pages of up to one hundred.</p><pre><code>GET /v2/parcels?limit=20&amp;state=sent</code></pre>
+<h2>Parameters</h2><table class="params"><thead><tr><th>Name</th><th>Type</th><th>What it does</th></tr></thead><tbody><tr><td><code>limit</code></td><td>number</td><td>How many parcels to return, from 1 to 100.</td></tr><tr><td><code>state</code></td><td>text</td><td>Only parcels in this state, such as sent or lost.</td></tr><tr><td><code>after</code></td><td>text</td><td>The last id of the page before this one.</td></tr></tbody></table>
+<h2>Paging</h2><p>Keep calling with the last id you saw until the list comes back empty. Ids never change, so you can store them.</p><div class="note"><p>New parcels can arrive while you read. They show up on the first page only.</p></div></main></div></body></html>

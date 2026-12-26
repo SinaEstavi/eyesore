@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hearth and Rye</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.6 Georgia, serif; color: #2d241c; background: #fbf6ef; }
+h1, h2, h3, p { margin: 0 0 12px; }
+.topbar { padding: 16px 20px; background: #fff; border-bottom: 1px solid #e6d8c5; }
+.topbar__brand { font-size: 20px; font-weight: 700; color: #5a2a10; }
+.hero { padding: 48px 20px 24px; text-align: center; background: #f1dfc6; }
+.hero__title { font-size: 32px; line-height: 1.2; }
+.hero__lead { max-width: 520px; margin: 0 auto 20px; }
+.hero__cta {
+  display: inline-block;
+  padding: 12px 26px;
+  border-radius: 6px;
+  background: #7a3412;
+  color: #fff;
+  text-decoration: none;
+}
+.perks {
+  position: relative;
+  margin-top: -60px;
+  padding: 32px 20px;
+  background: #fff;
+}
+.perks__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+.perks__item { padding: 18px; border: 1px solid #e6d8c5; border-radius: 8px; }
+.perks__item h3 { font-size: 18px; }
+.hours { max-width: 1000px; margin: 0 auto; padding: 32px 20px; }
+.hours__list { margin: 0; padding: 0; list-style: none; }
+.hours__list li { padding: 8px 0; border-bottom: 1px dashed #cdb898; }
+.footer { padding: 24px 20px; background: #3a2417; color: #f7ead9; }
+</style>
+</head>
+<body>
+<header class="topbar"><span class="topbar__brand">Hearth and Rye</span></header>
+<section class="hero">
+  <h1 class="hero__title">Bread worth getting up for</h1>
+  <p class="hero__lead">Stone-baked loaves, ready at seven. Order tonight and pick yours up on the way to work.</p>
+  <a class="hero__cta" href="#order">Order for tomorrow</a>
+</section>
+<section class="perks">
+  <div class="perks__grid">
+    <div class="perks__item"><h3>Slow dough</h3><p>Every loaf rests for a full day before it sees the oven.</p></div>
+    <div class="perks__item"><h3>Local flour</h3><p>Milled eleven miles away by the Tanner family.</p></div>
+    <div class="perks__item"><h3>No waste</h3><p>What we do not sell goes to the night shelter at six.</p></div>
+  </div>
+</section>
+<section class="hours">
+  <h2>Opening hours</h2>
+  <ul class="hours__list"><li>Tuesday to Friday, 7 to 15</li><li>Saturday, 7 to 13</li><li>Sunday and Monday, closed</li></ul>
+</section>
+<footer class="footer">14 Mill Lane, next to the old station</footer>
+</body>
+</html>

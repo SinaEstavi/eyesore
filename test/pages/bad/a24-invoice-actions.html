@@ -1,0 +1,97 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Invoice 2041</title><style>
+:root {
+  --steel: #23445f;
+  --line: #d4dde4;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font: 16px/1.5 Arial,Helvetica,sans-serif;
+  color: #1c2a35;
+  background: #f3f6f8;
+}
+.head {
+  padding: 16px 20px;
+  background: var(--steel);
+  color: #fff;
+  font-weight: 700;
+}
+main {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 28px 20px;
+}
+h1 {
+  margin: 0 0 4px;
+  font-size: 28px;
+}
+.state {
+  margin: 0 0 18px;
+  color: #465866;
+}
+.btn {
+  padding: 12px 16px;
+  border: 1px solid var(--steel);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--steel);
+  font: 700 15px/20px Arial,sans-serif;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+.actions .btn {
+  padding: 12px 40px;
+}
+.sheet {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+}
+.sheet h2 {
+  margin: 0 0 10px;
+  font-size: 19px;
+}
+.work {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+.work.sum {
+  font-weight: 700;
+  font-size: 18px;
+}
+.notes {
+  display: grid;
+  gap: 16px;
+  margin-top: 20px;
+}
+.notes p {
+  margin: 0;
+}
+@media (max-width:479px) {
+  .actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .actions .btn {
+    padding: 12px 8px;
+  }
+}
+@media (min-width:700px) {
+  .notes {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+</style></head><body><div class="head">Ledgerly</div><main><h1>Invoice 2041</h1><p class="state">Sent to Fern and Field on 4 June, due in 14 days</p>
+<div class="actions"><button class="btn" type="button">Share</button><button class="btn" type="button">Duplicate</button><button class="btn" type="button">Export</button><button class="btn" type="button">Archive</button></div>
+<section class="sheet"><h2>What you are charging for</h2><div class="work"><span>Shop window drawing, two versions</span><span>£420.00</span></div><div class="work"><span>Printing and fitting</span><span>£185.00</span></div><div class="work"><span>Travel</span><span>£22.40</span></div><div class="work sum"><span>Total</span><span>£627.40</span></div></section>
+<section class="notes"><div class="sheet"><h2>Note to the client</h2><p>Thank you for the coffee and the ladder. The film should last about three years.</p></div><div class="sheet"><h2>Reminders</h2><p>We will send a friendly nudge three days before the due date, and another one a week later.</p></div></section></main></body></html>

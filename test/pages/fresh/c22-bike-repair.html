@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bike repair</title>
+<style>
+*,::before,::after{box-sizing:border-box}
+body,h1,h2,p,ul{margin:0;padding:0}
+body{font-family:system-ui,sans-serif;font-size:16px;line-height:1.5;color:#1f2937;background:#fff}
+.container{max-width:920px;margin:0 auto;padding:0 20px}
+.py-10{padding-top:40px;padding-bottom:40px}
+.stack>*+*{margin-top:14px}
+.h-xl{font-size:30px;line-height:1.2;font-weight:700}
+.h-md{font-size:19px;line-height:1.35;font-weight:600}
+.cards{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.card{padding:18px;border:1px solid #d1d5db;border-radius:12px}
+.button{display:inline-block;padding:11px 20px;border-radius:8px;background:#b91c1c;color:#fff;text-decoration:none}
+.panel{padding:18px;border-radius:12px;border:1px solid #d1d5db}
+.panel-night{background:#26324a}
+.foot{background:#f3f4f6;padding:20px 0}
+</style>
+</head>
+<body>
+<main class="container py-10 stack">
+  <h1 class="h-xl">Bike repair while you wait</h1>
+  <p>Punctures in fifteen minutes. Brakes in thirty. Coffee in two.</p>
+  <a class="button" href="#drop">Drop off a bike</a>
+  <div class="cards">
+    <div class="card"><h2 class="h-md">Small service</h2><p>Chain, brakes, tyres and a good look at everything else.</p></div>
+    <div class="card"><h2 class="h-md">Winter service</h2><p>Lights, grease and mudguards that actually stop mud.</p></div>
+    <div class="card"><h2 class="h-md">Wheel truing</h2><p>For wheels that met a kerb. Usually the same day.</p></div>
+  </div>
+  <div class="panel panel-night"><h2 class="h-md">Closed on 6 January</h2><p>Bikes left on the fifth will be ready on the seventh at noon.</p></div>
+</main>
+<footer class="foot"><div class="container"><p>Under the railway arches, number 12</p></div></footer>
+</body>
+</html>

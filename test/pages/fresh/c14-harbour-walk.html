@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Walking tour stops</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.5 Arial, sans-serif; color: #222b36; background: #fff; }
+.tour { max-width: 760px; margin: 0 auto; padding: 28px 20px; }
+.tour__title { margin: 0 0 6px; font-size: 28px; line-height: 1.25; }
+.tour__intro { margin: 0 0 24px; }
+.stop {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  column-gap: 14px;
+  padding: 16px 0;
+  border-top: 1px solid #d4dbe3;
+}
+.stop__number { grid-column: 1; grid-row: 1; width: 44px; height: 44px; border-radius: 50%; background: #0b5a6f; color: #fff; text-align: center; line-height: 44px; font-weight: 700; }
+.stop__name { grid-column: 2; grid-row: 1; margin: 0; font-size: 19px; line-height: 1.4; }
+.stop__place { grid-column: 2; grid-row: 1; margin: 0; color: #44505e; }
+.stop__text { grid-column: 2; margin: 6px 0 0; }
+.meet { background: #e6f1f4; padding: 24px 20px; }
+.meet p { max-width: 720px; margin: 0 auto; }
+</style>
+</head>
+<body>
+<main class="tour">
+  <h1 class="tour__title">Harbour walk in four stops</h1>
+  <p class="tour__intro">Ninety minutes at an easy pace, with a bench at every stop.</p>
+  <article class="stop"><span class="stop__number">1</span><h2 class="stop__name">The rope maker</h2><p class="stop__place">Corner of Quay Street</p><p class="stop__text">Rope was twisted here along the whole length of the street.</p></article>
+  <article class="stop"><span class="stop__number">2</span><h2 class="stop__name">The leaning crane</h2><p class="stop__place">Behind the fish hall</p><p class="stop__text">It has leaned since 1911 and nobody dares to straighten it.</p></article>
+  <article class="stop"><span class="stop__number">3</span><h2 class="stop__name">The pilot's house</h2><p class="stop__place">Top of the steps</p><p class="stop__text">Look for the window that faces the wrong way.</p></article>
+  <article class="stop"><span class="stop__number">4</span><h2 class="stop__name">The last lantern</h2><p class="stop__place">End of the pier</p><p class="stop__text">Lit by hand every evening until 1974.</p></article>
+</main>
+<section class="meet"><p>We meet at the ticket window at ten. Dogs are welcome.</p></section>
+</body>
+</html>

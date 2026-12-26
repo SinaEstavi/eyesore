@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Studio Halden: selected work</title>
+<style>
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font: 16px/1.55 system-ui,sans-serif;
+  color: #1b1b1f;
+  background: #f1f1ee;
+}
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 36px 16px 60px;
+}
+h1 {
+  font-size: clamp(1.8rem,5vw,3rem);
+  line-height: 1.12;
+  margin: 0 0 24px;
+  max-width: 18ch;
+}
+.bento {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: 1fr;
+}
+.cell {
+  border-radius: 20px;
+  padding: 22px;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 180px;
+}
+.cell h2 {
+  margin: 0 0 4px;
+  font-size: 1.2rem;
+  line-height: 1.3;
+}
+.cell p {
+  margin: 0;
+  color: #4c4c55;
+}
+.dark {
+  background: #1f2937;
+  color: #fff;
+}
+.dark p {
+  color: #d8dee8;
+}
+.lime {
+  background: #d9f26b;
+}
+.lime p {
+  color: #3a4413;
+}
+.photo {
+  padding: 0;
+  overflow: hidden;
+  min-height: 220px;
+  position: relative;
+}
+.photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.figure {
+  font-size: 3.2rem;
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -.03em;
+  margin: 0 0 8px;
+}
+@media(min-width:640px) {
+  .bento {
+    grid-template-columns: repeat(2,1fr);
+  }
+  .wide {
+    grid-column: span 2;
+  }
+}
+@media(min-width:1000px) {
+  .bento {
+    grid-template-columns: repeat(4,1fr);
+    grid-auto-rows: 210px;
+  }
+  .big {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+  .wide {
+    grid-column: span 2;
+  }
+  .cell,.photo {
+    min-height: 0;
+  }
+}
+</style></head><body><main><h1>Selected work from a studio of five</h1><div class="bento">
+<section class="cell photo big wide"><img alt="Orange pavilion by the water" width="900" height="900" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900' viewBox='0 0 900 900'%3E%3Crect width='900' height='900' fill='%23bfe0ea'/%3E%3Cpath d='M0 620h900v280H0z' fill='%23477a8c'/%3E%3Cpath d='M250 620V380l200-140 200 140v240z' fill='%23e2662c'/%3E%3C/svg%3E"></section>
+<section class="cell dark"><h2>Halden Pavilion</h2><p>Folded steel, painted once a year by the neighbours.</p></section>
+<section class="cell lime"><p class="figure">31</p><p>projects finished since 2015, and none of them demolished</p></section>
+<section class="cell wide"><h2>A school that stays warm by itself</h2><p>Thick clay walls hold the heat of the day. The boiler ran for only nineteen days last winter.</p></section>
+<section class="cell"><h2>Ferry stop</h2><p>A bench, a roof and a very good clock.</p></section>
+<section class="cell photo"><img alt="Stairs in a tower" width="500" height="900" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='900' viewBox='0 0 500 900'%3E%3Crect width='500' height='900' fill='%23efe3cf'/%3E%3Cpath d='M0 900V600h125V450h125V300h125V150h125v750z' fill='%23855c3a'/%3E%3C/svg%3E"></section>
+<section class="cell dark wide"><h2>We answer every letter</h2><p>Tell us about the place first and the budget second. We visit before we draw anything.</p></section>
+</div></main></body></html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Quay: local news</title>
+<style>
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font: 16px/1.55 system-ui,sans-serif;
+  color: #1e1e24;
+  background: #fff;
+}
+.mast {
+  border-bottom: 3px solid #1e1e24;
+  padding: 18px 16px;
+  text-align: center;
+}
+.mast h1 {
+  margin: 0;
+  font: 700 clamp(1.8rem,6vw,3rem)/1.1 Georgia,serif;
+}
+.mast p {
+  margin: 6px 0 0;
+  color: #55555f;
+  font-size: 14px;
+}
+main {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 28px 16px 56px;
+}
+.news {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(260px,1fr));
+  gap: 28px 24px;
+}
+.story img {
+  display: block;
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 6px;
+  background: #dcdce3;
+}
+.story h2 {
+  font: 700 1.2rem/1.3 Georgia,serif;
+  margin: 14px 0 8px;
+}
+.teaser {
+  margin: 0 0 10px;
+  color: #44444e;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+}
+.more {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  color: #8a1c2b;
+  font-weight: 600;
+  text-decoration: none;
+}
+.more:hover {
+  text-decoration: underline;
+}
+</style></head><body>
+<header class="mast"><h1>The Quay</h1><p>News from the harbour and four streets around it</p></header>
+<main><div class="news">
+<article class="story"><img alt="Boats at low tide" width="800" height="300" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='300' viewBox='0 0 800 300'%3E%3Crect width='800' height='300' fill='%239cc3d5'/%3E%3Crect y='200' width='800' height='100' fill='%23406a7d'/%3E%3Cpath d='M300 200h200l-40 40H340z' fill='%23b5452c'/%3E%3C/svg%3E"><h2>Harbour dredging starts two weeks early</h2><p class="teaser">The first barge arrived on Monday night, a full two weeks ahead of the plan. The harbour master says the calm weather made it possible, and that the ferry will keep its normal times while the work goes on along the eastern wall until the end of the month.</p><a class="more" href="#">Read the story</a></article>
+<article class="story"><img alt="A row of shop fronts" width="400" height="600" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='600' viewBox='0 0 400 600'%3E%3Crect width='400' height='600' fill='%23f0d9b0'/%3E%3Crect x='60' y='180' width='120' height='420' fill='%237a4b2a'/%3E%3Crect x='220' y='220' width='120' height='380' fill='%232e5b4e'/%3E%3C/svg%3E"><h2>Three empty shops find new owners</h2><p class="teaser">A shoe repairer, a cheese shop and a small printing studio will open on Rope Street before the summer. The council cut the rent for the first year, on the condition that each shop stays open on at least one evening every week.</p><a class="more" href="#">Read the story</a></article>
+<article class="story"><img alt="School garden with beds" width="500" height="500" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='500' viewBox='0 0 500 500'%3E%3Crect width='500' height='500' fill='%23cfe3b4'/%3E%3Cpath d='M0 300h500v200H0z' fill='%235c7f3a'/%3E%3Ccircle cx='250' cy='220' r='70' fill='%23e0a526'/%3E%3C/svg%3E"><h2>Pupils sell their first harvest</h2><p class="teaser">Forty bags of beans, nine pumpkins and one very long marrow. The school garden made enough money at the Saturday market to pay for its own seeds next year, and the marrow was bought by the mayor, who has promised to cook it for the class.</p><a class="more" href="#">Read the story</a></article>
+</div></main></body></html>

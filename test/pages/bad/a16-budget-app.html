@@ -1,0 +1,97 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pennywise app</title><style>
+:root {
+  --mint: #0d6b58;
+  --night: #10231f;
+}
+* {
+  box-sizing: border-box;
+}
+html,body {
+  overflow-x: hidden;
+}
+body {
+  margin: 0;
+  font: 17px/1.6 Arial,Helvetica,sans-serif;
+  color: var(--night);
+  background: #fff;
+}
+.w {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+.top {
+  padding-top: 18px;
+  padding-bottom: 18px;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--mint);
+}
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  gap: 32px;
+  padding-top: 32px;
+  padding-bottom: 48px;
+}
+.copy {
+  min-width: 500px;
+}
+.copy h1 {
+  margin: 0 0 12px;
+  font-size: 36px;
+  line-height: 1.2;
+}
+.copy p {
+  margin: 0 0 20px;
+}
+.copy a {
+  display: inline-block;
+  padding: 13px 24px;
+  border-radius: 10px;
+  background: var(--mint);
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+.phone {
+  display: block;
+  width: 200px;
+  height: auto;
+  margin: 0 auto;
+}
+.points {
+  padding: 40px 0;
+  background: #edf6f3;
+}
+.points .w {
+  display: grid;
+  gap: 20px;
+}
+.points h2 {
+  margin: 0 0 4px;
+  font-size: 20px;
+}
+.points p {
+  margin: 0;
+}
+footer {
+  padding-top: 22px;
+  padding-bottom: 22px;
+  font-size: 15px;
+  color: #40544f;
+}
+@media (min-width:900px) {
+  .hero {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+  }
+  .points .w {
+    grid-template-columns: repeat(3,1fr);
+  }
+}
+</style></head><body><div class="w top">Pennywise</div>
+<section class="w hero"><div class="copy"><h1>Know what is left before you spend it</h1><p>Pennywise puts your bills aside on payday and shows one number: what you can still spend this week without worrying about the rent.</p><a href="#">Get the app</a></div>
+<svg class="phone" viewBox="0 0 200 340" role="img" aria-label="Phone showing the amount left this week"><rect width="200" height="340" rx="26" fill="#10231f"/><rect x="12" y="16" width="176" height="308" rx="16" fill="#edf6f3"/><circle cx="100" cy="130" r="56" fill="none" stroke="#0d6b58" stroke-width="14"/><rect x="34" y="220" width="132" height="14" rx="7" fill="#0d6b58"/><rect x="34" y="250" width="96" height="14" rx="7" fill="#8fc1b4"/></svg></section>
+<section class="points"><div class="w"><div><h2>Bills first</h2><p>Rent, power and phone are set aside before you see the rest.</p></div><div><h2>No shame</h2><p>Went over? The app moves things around and carries on.</p></div><div><h2>Private</h2><p>Your numbers stay on your phone unless you share them.</p></div></div></section>
+<footer class="w">Free for one account. £2 a month for more.</footer></body></html>

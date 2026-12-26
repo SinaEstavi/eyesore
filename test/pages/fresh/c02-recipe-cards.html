@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weeknight recipes</title>
+<style>
+:root { --ink: #1d2b24; --leaf: #1f6b45; --paper: #f4f8f3; --line: #cfdccf; }
+* { box-sizing: border-box; margin: 0; }
+body { font-family: system-ui, sans-serif; line-height: 1.5; color: var(--ink); background: var(--paper); }
+main { max-width: 1080px; margin: 0 auto; padding: 28px 20px; }
+.intro { margin-bottom: 24px;
+  & h1 { font-size: 28px; line-height: 1.25; margin-bottom: 8px; }
+  & p { max-width: 60ch; }
+}
+.recipes { display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+.recipe {
+  position: relative;
+  padding: 18px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  & h2 { font-size: 19px; line-height: 1.3; margin-bottom: 8px; }
+  & h2 a {
+    color: var(--leaf);
+    text-decoration: none;
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+    }
+  }
+  & p { margin-bottom: 14px; }
+  & .save {
+    position: relative;
+    z-index: 2;
+    padding: 9px 16px;
+    font: inherit;
+    color: #fff;
+    background: var(--leaf);
+    border: 0;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+}
+.tips { margin-top: 32px; padding: 20px; background: #e3eee2; border-radius: 12px;
+  & li { margin: 6px 0; }
+}
+</style>
+</head>
+<body>
+<main>
+  <section class="intro"><h1>Weeknight recipes</h1><p>Six ingredients or fewer, one pan, and on the table before the news starts.</p></section>
+  <section class="recipes">
+    <article class="recipe"><h2><a href="#leek">Leek and butter bean stew</a></h2><p>Soft leeks, a tin of beans and a lot of black pepper.</p><button class="save" type="button">Save recipe</button></article>
+    <article class="recipe"><h2><a href="#rice">Crispy egg fried rice</a></h2><p>Yesterday's rice is the secret. Do not stir too early.</p><button class="save" type="button">Save recipe</button></article>
+    <article class="recipe"><h2><a href="#cod">Cod with green sauce</a></h2><p>Parsley, capers, lemon. Ten minutes from fridge to plate.</p><button class="save" type="button">Save recipe</button></article>
+  </section>
+  <section class="tips"><h2>Before you cook</h2><ul><li>Read the recipe once, all the way down.</li><li>Heat the pan first, then add the oil.</li></ul></section>
+</main>
+</body>
+</html>

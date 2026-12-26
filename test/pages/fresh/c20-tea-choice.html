@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Choose your tea</title>
+<style>
+:root { --green: #24543c; --cream: #fbf9f1; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.55 Avenir, "Segoe UI", sans-serif; color: #22302a; background: var(--cream); }
+.tea { max-width: 940px; margin: 0 auto; padding: 32px 20px; }
+.tea h1 { margin: 0 0 8px; font-size: 30px; line-height: 1.2; }
+.tea > p { margin: 0 0 20px; }
+.choices { display: grid; grid-template-columns: 1fr 1fr; margin: 0 -4px 24px; }
+.choice { margin: 4px; padding: 10px 0; font: inherit; color: var(--green); background: #fff; border: 1px solid var(--green); border-radius: 999px; cursor: pointer; }
+@media (min-width: 520px) {
+  .choices { display: flex; flex-wrap: wrap; gap: 44px; margin: 0 0 24px; }
+  .choice { width: 110px; }
+}
+.pots { display: grid; gap: 14px; }
+.pot { padding: 16px 18px; background: #fff; border-radius: 10px; border: 1px solid #d9dccb; }
+.pot h2 { margin: 0 0 4px; font-size: 18px; }
+.pot p { margin: 0; }
+.brew { background: var(--green); color: #fff; padding: 24px 20px; }
+.brew p { max-width: 900px; margin: 0 auto; }
+</style>
+</head>
+<body>
+<main class="tea">
+  <h1>Choose your tea</h1>
+  <p>Tell us the hour and we will tell you the pot.</p>
+  <div class="choices"><button class="choice">Morning</button><button class="choice">Midday</button><button class="choice">Evening</button><button class="choice">Night</button></div>
+  <section class="pots">
+    <article class="pot"><h2>Smoky black</h2><p>Strong enough to stand a spoon in. Milk forgives it.</p></article>
+    <article class="pot"><h2>Roasted green</h2><p>Nutty and calm. Water at eighty degrees, no hotter.</p></article>
+    <article class="pot"><h2>Lime blossom</h2><p>No caffeine at all. Leave it for ten minutes.</p></article>
+  </section>
+</main>
+<section class="brew"><p>Warm the pot first. Everything else is a matter of taste.</p></section>
+</body>
+</html>

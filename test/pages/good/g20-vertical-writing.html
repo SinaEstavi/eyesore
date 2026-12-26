@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Paper and Ink: an exhibition</title>
+<style>
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font: 17px/1.65 Georgia,serif;
+  color: #1f1d1a;
+  background: #f7f3ea;
+}
+main {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 36px 16px 60px;
+}
+.intro {
+  display: grid;
+  grid-template-columns: 44px minmax(0,1fr);
+  gap: 16px;
+  align-items: stretch;
+}
+.side {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  text-align: center;
+  font: 600 14px/44px system-ui,sans-serif;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  background: #1f1d1a;
+  color: #f7f3ea;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+h1 {
+  font-size: clamp(1.8rem,5.5vw,3.2rem);
+  line-height: 1.12;
+  margin: 0 0 12px;
+}
+.intro p {
+  margin: 0 0 12px;
+  max-width: 54ch;
+}
+.poem {
+  display: flex;
+  justify-content: center;
+  margin: 40px 0;
+  padding: 28px 12px;
+  background: #fff;
+  border: 1px solid #ddd3bf;
+  border-radius: 6px;
+}
+.poem p {
+  writing-mode: vertical-rl;
+  margin: 0;
+  height: 230px;
+  font: 24px/2 "Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;
+  letter-spacing: .12em;
+}
+.cap {
+  margin: -24px 0 36px;
+  text-align: center;
+  color: #5b5447;
+  font-size: 15px;
+}
+.rooms {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit,minmax(240px,1fr));
+}
+.room {
+  display: flex;
+  gap: 14px;
+  background: #fff;
+  border: 1px solid #ddd3bf;
+  border-radius: 6px;
+  padding: 16px;
+}
+.room .n {
+  writing-mode: vertical-lr;
+  font: 700 14px/24px system-ui,sans-serif;
+  color: #96361b;
+  border-right: 1px solid #ddd3bf;
+  padding-right: 8px;
+  white-space: nowrap;
+}
+.room h2 {
+  margin: 0 0 4px;
+  font-size: 1.15rem;
+}
+.room p {
+  margin: 0;
+  color: #4a4439;
+  font-size: 16px;
+}
+</style></head><body><main>
+<section class="intro"><div class="side">Spring 2027</div><div><h1>Paper and ink, four hundred years apart</h1><p>Two rooms, thirty scrolls and one table where you can try the brush yourself. The oldest sheet was made in a mountain village and still bends without cracking.</p><p>Entry is free on the first Sunday of the month.</p></div></section>
+<div class="poem" lang="ja"><p>古池や<br>蛙飛びこむ<br>水の音</p></div><p class="cap">The old pond poem by Bashō, read from top to bottom and right to left</p>
+<section class="rooms"><div class="room"><span class="n">Room one</span><div><h2>How the sheets were made</h2><p>Bark, cold water and a bamboo screen. A short film shows every step without a word.</p></div></div><div class="room"><span class="n">Room two</span><div><h2>Letters that were never sent</h2><p>Eleven private letters, found folded inside the wall of a farmhouse in the north.</p></div></div></section>
+</main></body></html>

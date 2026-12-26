@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What's on - Cistern Hall</title>
+<style>
+:root{--bg:#fff;--fg:#1b1b2b;--soft:#f1f0f7;--brand:#4a2f8f}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:16px/1.5 system-ui,sans-serif;color:var(--fg);background:var(--bg)}
+.top{background:var(--brand);color:#fff;padding:20px}
+.top h1{font-size:26px;line-height:1.25}
+.agenda{max-width:720px;margin:0 auto;padding:24px 20px;
+  & .agenda-item{position:relative;padding:18px;margin-bottom:14px;background:var(--soft);border-radius:12px}
+  & .agenda-title{font-size:20px;line-height:1.3;margin-bottom:4px}
+  & .agenda-price{
+    position:absolute;
+    top:18px;
+    right:18px;
+    font-weight:700;
+    color:var(--brand);
+  }
+  & .agenda-when{margin-bottom:6px;color:#4a4a5e}
+}
+.visit{background:var(--soft);padding:24px 20px;
+  & div{max-width:680px;margin:0 auto}
+  & h2{font-size:20px;margin-bottom:6px}
+}
+</style>
+</head>
+<body>
+<header class="top"><h1>What's on in Cistern Hall</h1></header>
+<main class="agenda">
+  <article class="agenda-item"><h2 class="agenda-title">Candlelight concert for two cellos and one very old organ</h2><p class="agenda-price">from 18 euro</p><p class="agenda-when">Friday at 20:00</p><p>Bring a coat, the hall stays at twelve degrees.</p></article>
+  <article class="agenda-item"><h2 class="agenda-title">Ghost stories told by the caretaker and his daughter</h2><p class="agenda-price">from 9 euro</p><p class="agenda-when">Saturday at 21:30</p><p>Not for small children. Not for some adults either.</p></article>
+  <article class="agenda-item"><h2 class="agenda-title">Guided walk through the lower tunnels with lamps</h2><p class="agenda-price">from 12 euro</p><p class="agenda-when">Sunday at 11:00</p><p>Flat shoes, please. We start on time.</p></article>
+</main>
+<section class="visit"><div><h2>Getting here</h2><p>Tram 4 to Water Gate, then two minutes on foot. The door is on the river side.</p></div></section>
+</body>
+</html>

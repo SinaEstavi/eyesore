@@ -1,0 +1,100 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Weeknight recipes</title><style>
+:root {
+  --tomato: #b3261e;
+  --line: #e5dcd3;
+}
+* {
+  box-sizing: border-box;
+}
+html,body {
+  overflow-x: hidden;
+}
+body {
+  margin: 0;
+  font: 16px/1.5 Arial,Helvetica,sans-serif;
+  color: #2c2420;
+  background: #fffaf5;
+}
+main {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 28px 20px;
+}
+h1 {
+  margin: 0 0 6px;
+  font-size: 32px;
+  line-height: 1.2;
+}
+.lead {
+  margin: 0 0 20px;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+.chip {
+  flex: none;
+  padding: 9px 14px;
+  border: 1px solid var(--tomato);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--tomato);
+  font: 15px/20px Arial,sans-serif;
+  white-space: nowrap;
+}
+.chip.on {
+  background: var(--tomato);
+  color: #fff;
+}
+.recipes {
+  display: grid;
+  gap: 18px;
+}
+.recipe {
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+}
+.recipe h2 {
+  margin: 0 0 4px;
+  font-size: 19px;
+}
+.recipe p {
+  margin: 0;
+}
+.recipe small {
+  display: block;
+  margin-top: 8px;
+  font-size: 14px;
+  color: #66574e;
+}
+.plan {
+  margin-top: 28px;
+  padding: 22px;
+  border-radius: 14px;
+  background: #f7e6da;
+}
+.plan h2 {
+  margin: 0 0 6px;
+  font-size: 21px;
+}
+.plan p {
+  margin: 0;
+}
+@media (max-width:760px) {
+  .chips {
+    flex-wrap: nowrap;
+  }
+}
+@media (min-width:761px) {
+  .recipes {
+    grid-template-columns: repeat(3,1fr);
+  }
+}
+</style></head><body><main><h1>What is for dinner?</h1><p class="lead">Sixty tested recipes for evenings when nobody has much time.</p>
+<div class="chips"><button class="chip on" type="button">All recipes</button><button class="chip" type="button">Under 30 minutes</button><button class="chip" type="button">Vegetarian</button><button class="chip" type="button">One pot</button><button class="chip" type="button">Freezer friendly</button><button class="chip" type="button">Baking</button></div>
+<section class="recipes"><article class="recipe"><h2>Lemon lentil soup</h2><p>Red lentils, a whole lemon and a spoon of cumin.</p><small>25 minutes, serves 4</small></article><article class="recipe"><h2>Crispy rice bowl</h2><p>Yesterday's rice, fried hard, with an egg on top.</p><small>15 minutes, serves 2</small></article><article class="recipe"><h2>Tray of sausages</h2><p>Potatoes, apples and onions roast in the same tin.</p><small>50 minutes, serves 4</small></article></section>
+<section class="plan"><h2>Plan the whole week</h2><p>Pick five dinners and we will write one shopping list, sorted by the aisles of your shop.</p></section></main></body></html>

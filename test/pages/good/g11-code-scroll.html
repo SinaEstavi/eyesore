@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>tidywatch: getting started</title>
+<style>
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font: 16px/1.65 system-ui,sans-serif;
+  color: #20242c;
+  background: #fff;
+}
+.layout {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 28px 16px 64px;
+  display: grid;
+  gap: 28px;
+}
+.side {
+  border: 1px solid #d8dce5;
+  border-radius: 12px;
+  padding: 14px 18px;
+}
+.side h2 {
+  font-size: 1rem;
+  margin: 0 0 6px;
+}
+.side ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.side a {
+  display: block;
+  padding: 8px 0;
+  color: #1f4fbf;
+  text-decoration: none;
+}
+article {
+  min-width: 0;
+}
+h1 {
+  font-size: clamp(1.7rem,5vw,2.5rem);
+  line-height: 1.2;
+  margin: 0 0 10px;
+}
+article h2 {
+  font-size: 1.35rem;
+  margin: 34px 0 8px;
+}
+p {
+  margin: 0 0 14px;
+  max-width: 68ch;
+}
+code {
+  font: 14px/1.6 ui-monospace,Menlo,Consolas,monospace;
+}
+p code {
+  background: #eef0f6;
+  padding: 2px 6px;
+  border-radius: 5px;
+}
+pre {
+  margin: 0 0 18px;
+  padding: 16px;
+  overflow-x: auto;
+  background: #161b26;
+  color: #e8ecf5;
+  border-radius: 10px;
+  tab-size: 2;
+}
+pre .c {
+  color: #a9b4ca;
+}
+pre .s {
+  color: #a6e3a1;
+}
+@media(min-width:900px) {
+  .layout {
+    grid-template-columns: 220px minmax(0,1fr);
+  }
+  .side {
+    align-self: start;
+    position: sticky;
+    top: 20px;
+  }
+}
+</style></head><body><div class="layout">
+<nav class="side" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#install">Install</a></li><li><a href="#run">First run</a></li><li><a href="#config">Settings file</a></li></ul></nav>
+<article><h1>Getting started with tidywatch</h1><p>A small command that watches a folder and moves finished files where they belong. It needs no server and keeps no history.</p>
+<h2 id="install">Install</h2><p>Use the package manager you already have. Any recent version of Node works.</p>
+<pre tabindex="0"><code>npm install --global tidywatch
+tidywatch --version</code></pre>
+<h2 id="run">First run</h2><p>Point it at a folder and add <code>--dry-run</code> to see what would happen before a single file is moved.</p>
+<pre tabindex="0"><code><span class="c"># print every planned move, touch nothing, and write the plan to a file next to the folder</span>
+tidywatch ~/Downloads --dry-run --rules ./rules.json --report ./plan-for-downloads-folder.txt --ignore "*.part"</code></pre>
+<h2 id="config">Settings file</h2><p>Rules are read from top to bottom, and the first match wins.</p>
+<pre tabindex="0"><code>{
+  "rules": [
+    { "match": <span class="s">"*.pdf"</span>, "moveTo": <span class="s">"~/Documents/Invoices and statements/Waiting to be sorted"</span>, "after": <span class="s">"10m"</span> },
+    { "match": <span class="s">"*.dmg"</span>, "delete": true, "after": <span class="s">"7d"</span> }
+  ]
+}</code></pre><p>Save the file and tidywatch picks up the change on its own.</p></article></div>
+</body></html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Design Systems Week</title><style>
+:root {
+  --violet: #3b1d6e;
+  --pale: #f4effc;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font: 16px/1.55 Arial,Helvetica,sans-serif;
+  color: #241a35;
+  background: #fff;
+}
+.inner {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+.hero {
+  background: var(--pale);
+  padding: 56px 0;
+}
+.date {
+  margin: 0 0 10px;
+  font-weight: 700;
+  color: var(--violet);
+}
+.hero h1 {
+  height: 52px;
+  margin: 0 0 16px;
+  overflow: hidden;
+  font-size: 40px;
+  line-height: 48px;
+  font-weight: 700;
+}
+.hero .lead {
+  margin: 0 0 24px;
+  max-width: 600px;
+}
+.btn {
+  display: inline-block;
+  padding: 13px 24px;
+  border-radius: 999px;
+  background: var(--violet);
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+.talks {
+  padding: 44px 0;
+}
+.talks h2,.venue h2 {
+  margin: 0 0 16px;
+  font-size: 26px;
+}
+.talk {
+  display: grid;
+  gap: 4px;
+  padding: 16px 0;
+  border-top: 1px solid #ddd3ee;
+}
+.talk time {
+  font-weight: 700;
+  color: var(--violet);
+}
+.talk p {
+  margin: 0;
+}
+.venue {
+  background: #241a35;
+  color: #fff;
+  padding: 40px 0;
+}
+.venue p {
+  margin: 0;
+  max-width: 620px;
+}
+footer {
+  padding: 22px 0;
+  font-size: 14px;
+  color: #584c6c;
+}
+@media (min-width:720px) {
+  .talk {
+    grid-template-columns: 120px 1fr;
+  }
+}
+</style></head><body>
+<section class="hero"><div class="inner"><p class="date">3 to 7 May</p><h1>Design Systems Week returns to Lisbon</h1><p class="lead">Five days of talks, open studios and long lunches with the people who build and look after shared interfaces.</p><a class="btn" href="#tickets">Get a ticket</a></div></section>
+<section class="talks"><div class="inner"><h2>First talks</h2><div class="talk"><time>Mon 10:00</time><p>Naming things when forty teams disagree, with Priya Nair</p></div><div class="talk"><time>Mon 11:30</time><p>What we deleted, and why nobody noticed, with Jonas Weber</p></div><div class="talk"><time>Tue 10:00</time><p>Colour that survives dark mode, with Amara Osei</p></div></div></section>
+<section class="venue"><div class="inner"><h2>The venue</h2><p>An old rope factory by the river. It is step free, five minutes from the train, and there is a quiet room on the first floor.</p></div></section>
+<footer><div class="inner">Write to us at hello@dsweek.example</div></footer>
+</body></html>

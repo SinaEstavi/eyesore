@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Home energy: this week</title>
+<style>
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font: 16px/1.55 system-ui,sans-serif;
+  color: #1a2230;
+  background: #fff;
+}
+main {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 32px 16px 56px;
+}
+h1 {
+  font-size: clamp(1.6rem,5vw,2.3rem);
+  line-height: 1.2;
+  margin: 0 0 6px;
+}
+.lead {
+  margin: 0 0 22px;
+  color: #4a5568;
+}
+.tabs {
+  display: flex;
+  border-bottom: 2px solid #d5dbe6;
+  margin-bottom: 20px;
+}
+.tabs button {
+  flex: 1;
+  min-height: 48px;
+  padding: 0 8px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -2px;
+  background: none;
+  color: #4a5568;
+  font: 600 16px/1 system-ui,sans-serif;
+  cursor: pointer;
+}
+.tabs button[aria-selected=true] {
+  color: #0c5a8a;
+  border-bottom-color: #0c5a8a;
+}
+[role=tabpanel][hidden] {
+  display: none;
+}
+[role=tabpanel] h2 {
+  font-size: 1.15rem;
+  margin: 0 0 10px;
+}
+[role=tabpanel] p {
+  margin: 12px 0 0;
+  color: #4a5568;
+  max-width: 60ch;
+}
+.bars {
+  display: block;
+  width: 100%;
+  max-width: 460px;
+  height: auto;
+  margin: 0 auto;
+}
+.bars text {
+  font: 15px system-ui,sans-serif;
+  fill: #1a2230;
+}
+canvas {
+  display: block;
+  width: 100%;
+  height: 240px;
+}
+dl {
+  margin: 0;
+}
+dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid #e3e8f0;
+}
+dt {
+  font-weight: 600;
+}
+dd {
+  margin: 0;
+}
+</style></head><body><main><h1>Home energy, this week</h1><p class="lead">You used 61 kWh, which is 7 kWh less than the week before.</p>
+<div class="tabs" role="tablist" aria-label="Views"><button role="tab" type="button" id="t1" aria-controls="v1" aria-selected="true">Days</button><button role="tab" type="button" id="t2" aria-controls="v2" aria-selected="false" tabindex="-1">Rooms</button><button role="tab" type="button" id="t3" aria-controls="v3" aria-selected="false" tabindex="-1">Tips</button></div>
+<section role="tabpanel" id="v1" aria-labelledby="t1"><h2>Use per day in kWh</h2>
+<svg class="bars" viewBox="0 0 340 210" role="img" aria-label="Bar chart: Monday 8, Tuesday 9, Wednesday 7, Thursday 8, Friday 10, Saturday 11, Sunday 8"><g fill="#2a7fb8"><rect x="10" y="68" width="32" height="112" rx="3"/><rect x="58" y="54" width="32" height="126" rx="3"/><rect x="106" y="82" width="32" height="98" rx="3"/><rect x="154" y="68" width="32" height="112" rx="3"/><rect x="202" y="40" width="32" height="140" rx="3"/><rect x="250" y="26" width="32" height="154" rx="3"/><rect x="298" y="68" width="32" height="112" rx="3"/></g><path d="M4 180.5h332" stroke="#7b879b"/><g text-anchor="middle"><text x="26" y="62">8</text><text x="74" y="48">9</text><text x="122" y="76">7</text><text x="170" y="62">8</text><text x="218" y="34">10</text><text x="266" y="20">11</text><text x="314" y="62">8</text><text x="26" y="200">Mon</text><text x="74" y="200">Tue</text><text x="122" y="200">Wed</text><text x="170" y="200">Thu</text><text x="218" y="200">Fri</text><text x="266" y="200">Sat</text><text x="314" y="200">Sun</text></g></svg>
+<h2 style="margin-top:28px">Saturday by the hour</h2><canvas id="c" role="img" aria-label="Line chart: low at night, a small peak at eight and a high peak at six in the evening"></canvas><p>The evening peak comes from the oven and the dryer running at the same time.</p></section>
+<section role="tabpanel" id="v2" aria-labelledby="t2" hidden><h2>Use per room</h2><dl><div><dt>Kitchen</dt><dd>27 kWh</dd></div><div><dt>Living room</dt><dd>14 kWh</dd></div><div><dt>Bathroom</dt><dd>12 kWh</dd></div><div><dt>Everything else</dt><dd>8 kWh</dd></div></dl></section>
+<section role="tabpanel" id="v3" aria-labelledby="t3" hidden><h2>One change that helps</h2><p>Start the dryer after nine in the evening. At your current price, that saves about four pounds a month.</p></section></main>
+<script>
+const tabs=[...document.querySelectorAll('[role=tab]')],cv=document.getElementById('c'),d=[2,1,1,2,6,4,3,4,5,11,7,3];
+function draw(){const w=cv.clientWidth,h=240,r=devicePixelRatio||1;if(!w)return;cv.width=w*r;cv.height=h*r;const g=cv.getContext('2d');g.scale(r,r);g.font='13px system-ui,sans-serif';g.fillStyle='#1a2230';const L=30,R=w-20,T=16,B=206,x=i=>L+(R-L)*i/11,y=v=>B-(B-T)*v/12;g.strokeStyle='#dbe1eb';[0,4,8,12].forEach(v=>{g.beginPath();g.moveTo(L,y(v));g.lineTo(R,y(v));g.stroke();g.textAlign='right';g.fillText(v,L-8,y(v)+4)});g.textAlign='center';[0,3,6,9].forEach(i=>g.fillText(String(i*2).padStart(2,'0')+':00',Math.max(x(i),L+8),B+22));g.strokeStyle='#b4481a';g.lineWidth=2.5;g.beginPath();d.forEach((v,i)=>i?g.lineTo(x(i),y(v)):g.moveTo(x(i),y(v)));g.stroke()}
+tabs.forEach(t=>t.addEventListener('click',()=>{tabs.forEach(o=>{const on=o===t;o.setAttribute('aria-selected',String(on));o.tabIndex=on?0:-1;document.getElementById(o.getAttribute('aria-controls')).hidden=!on});draw()}));
+addEventListener('resize',draw);draw();
+</script></body></html>

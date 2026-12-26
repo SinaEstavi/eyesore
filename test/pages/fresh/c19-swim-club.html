@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swim club</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:16px/1.5 system-ui,sans-serif;color:#0e2a3a;background:#f2f9fc}
+.club-head{background:#fff;border-bottom:1px solid #c6dde8}
+.club-head__in{max-width:1080px;margin:0 auto;padding:16px 20px}
+.club-head__name{font-size:22px;font-weight:700;margin-bottom:12px}
+.tabs{display:grid;gap:4px}
+.tab{display:block;padding:8px 10px;border-radius:8px;background:#e1f0f7;color:#0b4a66;text-align:center;text-decoration:none}
+@media (min-width:600px){
+  .tabs{display:flex;flex-wrap:wrap;gap:8px}
+  .tab{min-width:128px}
+}
+.lanes{max-width:1080px;margin:0 auto;padding:28px 20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.lane{background:#fff;border-radius:12px;padding:18px}
+.lane h2{font-size:18px;margin-bottom:6px}
+.rules{background:#0b4a66;color:#fff;padding:24px 20px}
+.rules p{max-width:1040px;margin:0 auto}
+</style>
+</head>
+<body>
+<header class="club-head"><div class="club-head__in"><p class="club-head__name">Otter Swim Club</p>
+<nav class="tabs"><a class="tab" href="#times">Times</a><a class="tab" href="#lanes">Lanes</a><a class="tab" href="#kids">Kids</a><a class="tab" href="#prices">Prices</a><a class="tab" href="#about">About</a></nav></div></header>
+<main class="lanes">
+  <section class="lane"><h2>Slow lane</h2><p>Breaststroke, chatting allowed, heads above water.</p></section>
+  <section class="lane"><h2>Steady lane</h2><p>Thirty lengths and a sauna. Let faster people pass at the wall.</p></section>
+  <section class="lane"><h2>Fast lane</h2><p>Tuesday and Thursday with a coach and a stopwatch.</p></section>
+</main>
+<section class="rules"><p>Shower first, caps on, and no running on the tiles.</p></section>
+</body>
+</html>

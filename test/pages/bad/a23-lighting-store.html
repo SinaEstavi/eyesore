@@ -1,0 +1,103 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lumen House</title><style>
+:root {
+  --ink: #24211c;
+  --gold: #7a5600;
+  --bg: #f8f5ef;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font: 16px/1.55 Arial,Helvetica,sans-serif;
+  color: var(--ink);
+  background: #fff;
+}
+.w {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+header {
+  padding: 18px 0 10px;
+  border-bottom: 1px solid #e2dccf;
+}
+.name {
+  margin: 0 0 6px;
+  font: 700 24px/1.3 Georgia,serif;
+}
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+}
+.menu a {
+  padding: 8px 0;
+  color: var(--ink);
+  text-decoration: none;
+}
+.hero {
+  padding: 52px 0;
+  background: var(--bg);
+}
+.hero h1 {
+  margin: 0 0 10px;
+  font: 700 38px/1.2 Georgia,serif;
+}
+.hero p {
+  margin: 0 0 22px;
+  max-width: 560px;
+}
+.hero a {
+  display: inline-block;
+  padding: 13px 24px;
+  background: var(--gold);
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+.lamps {
+  display: grid;
+  gap: 22px;
+  padding-top: 40px;
+  padding-bottom: 40px;
+}
+.lamps svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--bg);
+}
+.lamps h2 {
+  margin: 10px 0 0;
+  font-size: 18px;
+}
+.lamps p {
+  margin: 0;
+}
+footer {
+  padding: 20px 0;
+  background: var(--ink);
+  color: #fff;
+  font-size: 15px;
+}
+@media (max-width:559px) {
+  .menu {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (min-width:680px) {
+  .lamps {
+    grid-template-columns: repeat(3,1fr);
+  }
+}
+@media (min-width:768px) {
+  .menu {
+    gap: 4px 88px;
+  }
+}
+</style></head><body><header><div class="w"><p class="name">Lumen House</p><nav class="menu"><a href="#">Collections</a><a href="#">Lighting</a><a href="#">Furniture</a><a href="#">Journal</a><a href="#">Showrooms</a><a href="#">Contact</a></nav></div></header>
+<section class="hero"><div class="w"><h1>Light for the long evenings</h1><p>Lamps made in small numbers from brass, linen and glass. Each one can be taken apart and repaired.</p><a href="#">See the new lamps</a></div></section>
+<section class="w lamps"><article><svg viewBox="0 0 300 220" aria-hidden="true"><path d="M110 60h80l30 60H80z" fill="#7a5600"/><rect x="146" y="120" width="8" height="70" fill="#24211c"/></svg><h2>Heron table lamp</h2><p>£165</p></article><article><svg viewBox="0 0 300 220" aria-hidden="true"><rect x="148" width="4" height="80" fill="#24211c"/><circle cx="150" cy="120" r="44" fill="#c79a2b"/></svg><h2>Moon pendant</h2><p>£240</p></article><article><svg viewBox="0 0 300 220" aria-hidden="true"><path d="M100 40h60l20 40H80z" fill="#4f5d4a"/><path d="M130 80v110h60" fill="none" stroke="#24211c" stroke-width="6"/></svg><h2>Reed floor lamp</h2><p>£310</p></article></section>
+<footer><div class="w">Free repairs for ten years.</div></footer></body></html>

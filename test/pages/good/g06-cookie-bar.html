@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lowland Cycling Club</title>
+<style>
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  padding-bottom: 260px;
+  font: 16px/1.6 system-ui,sans-serif;
+  color: #1a2238;
+  background: #fff;
+}
+.hero {
+  background: #12355b;
+  color: #fff;
+  padding: 48px 16px;
+}
+.inner {
+  max-width: 980px;
+  margin: 0 auto;
+}
+.hero h1 {
+  font-size: clamp(1.8rem,5.5vw,3rem);
+  line-height: 1.15;
+  margin: 0 0 12px;
+  max-width: 20ch;
+}
+.hero p {
+  max-width: 54ch;
+  margin: 0 0 22px;
+  color: #dbe7f3;
+}
+.cta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: 999px;
+  background: #ffd23f;
+  color: #1a2238;
+  font-weight: 700;
+  text-decoration: none;
+}
+.rides {
+  padding: 36px 16px;
+}
+.rides h2 {
+  margin: 0 0 16px;
+  font-size: 1.5rem;
+}
+.rides ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+}
+.rides li {
+  border: 1px solid #d4dbe7;
+  border-radius: 12px;
+  padding: 16px;
+}
+.rides h3 {
+  margin: 0 0 4px;
+  font-size: 1.08rem;
+}
+.rides p {
+  margin: 0;
+  color: #46506a;
+}
+.contact {
+  padding: 0 16px 24px;
+}
+.contact p {
+  margin: 0;
+  max-width: 60ch;
+}
+.cookies {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  background: #fff;
+  border-top: 1px solid #c3ccdc;
+  box-shadow: 0 -8px 28px rgba(26,34,56,.14);
+  padding: 16px;
+}
+.cookies .inner {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.cookies p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.choice {
+  display: flex;
+  gap: 10px;
+}
+.choice button {
+  flex: 1;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 8px;
+  border: 1px solid #12355b;
+  background: #fff;
+  color: #12355b;
+  font: 600 15px/1 system-ui,sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.choice .yes {
+  background: #12355b;
+  color: #fff;
+}
+@media(min-width:760px) {
+  body {
+    padding-bottom: 130px;
+  }
+  .rides ul {
+    grid-template-columns: repeat(3,1fr);
+  }
+  .cookies .inner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .choice {
+    flex: none;
+  }
+  .choice button {
+    flex: none;
+  }
+}
+</style></head><body>
+<section class="hero"><div class="inner"><h1>Flat roads, strong wind, good coffee</h1><p>We ride every Sunday from the old station. Nobody gets dropped, and the long route always ends at a bakery.</p><a class="cta" href="#rides">See the next rides</a></div></section>
+<main><section class="rides" id="rides"><div class="inner"><h2>Next three Sundays</h2><ul><li><h3>Dyke loop</h3><p>48 km, easy pace. Start at 9.00, back before lunch.</p></li><li><h3>Three windmills</h3><p>62 km, medium pace. One stop for soup at the second mill.</p></li><li><h3>Coast and back</h3><p>95 km, steady pace. Bring lights and a rain jacket.</p></li></ul></div></section>
+<section class="contact"><div class="inner"><p>New riders are welcome. Come ten minutes early, say hello to Joost at the blue van, and he will check your tyres and lend you a pump.</p></div></section></main>
+<div class="cookies" role="region" aria-label="Cookie choice"><div class="inner"><p>We use one cookie to remember your ride list and, if you agree, one more to count visits. No advertising.</p><div class="choice"><button type="button">Only needed</button><button type="button" class="yes">Accept both</button></div></div></div>
+<script>document.querySelectorAll('.choice button').forEach(b=>b.onclick=()=>{document.querySelector('.cookies').remove();document.body.style.paddingBottom='0'})</script>
+</body></html>

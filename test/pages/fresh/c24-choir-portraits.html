@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Our choir</title>
+<style>
+:root { --wine: #6b1d3a; }
+* { box-sizing: border-box; margin: 0; }
+body { font: 16px/1.5 Optima, Candara, sans-serif; color: #2c2228; background: #fdf8fa; }
+.choir { max-width: 760px; margin: 0 auto; padding: 28px 20px; }
+.choir h1 { font-size: 30px; line-height: 1.2; margin-bottom: 8px; }
+.choir > p { margin-bottom: 20px; }
+.member {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  margin-bottom: 14px;
+  background: #fff;
+  border: 1px solid #e6d0d9;
+  border-radius: 12px;
+  & .member-photo { flex: none; width: 96px; align-self: stretch; }
+  & h2 { font-size: 18px; color: var(--wine); }
+}
+.join { background: var(--wine); color: #fff; padding: 24px 20px; text-align: center;
+  & a { display: inline-block; margin-top: 10px; padding: 10px 20px; background: #fff; color: var(--wine); border-radius: 8px; text-decoration: none; }
+}
+</style>
+</head>
+<body>
+<main class="choir">
+  <h1>The people you will sing with</h1>
+  <p>Nobody here reads music perfectly. Everybody turns up.</p>
+  <article class="member"><img class="member-photo" alt="Portrait of Mira" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200' preserveAspectRatio='none'%3E%3Crect width='200' height='200' fill='%23f0c9d6'/%3E%3Ccircle cx='100' cy='84' r='46' fill='%238a5a44'/%3E%3Ccircle cx='100' cy='210' r='70' fill='%236b1d3a'/%3E%3C/svg%3E"><div><h2>Mira, alto</h2><p>Runs the rehearsals, keeps the keys and knows which window sticks. She joined for one winter in 2009 and forgot to leave. Ask her about the tour bus and the swan.</p></div></article>
+  <article class="member"><img class="member-photo" alt="Portrait of Jonas" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200' preserveAspectRatio='none'%3E%3Crect width='200' height='200' fill='%23cfdcec'/%3E%3Ccircle cx='100' cy='84' r='46' fill='%23d9a884'/%3E%3Ccircle cx='100' cy='210' r='70' fill='%232b4a6f'/%3E%3C/svg%3E"><div><h2>Jonas, bass</h2><p>Sings the low notes and carries the piano, though never at the same time. He bakes on Thursdays, which is why most of us come on Thursdays. Bring your own cup and sit near him.</p></div></article>
+</main>
+<section class="join"><p>First evening free, no audition.</p><a href="#join">Come and listen</a></section>
+</body>
+</html>

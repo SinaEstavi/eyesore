@@ -1,0 +1,100 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Clay and Co</title><style>
+:root {
+  --clay: #9a3f1d;
+  --bg: #fbf7f3;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font: 16px/1.5 Arial,Helvetica,sans-serif;
+  color: #33261f;
+  background: var(--bg);
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 16px;
+  background: #fff;
+}
+header strong {
+  font-size: 20px;
+}
+header a {
+  padding: 8px 0;
+  color: var(--clay);
+}
+.intro {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 32px 16px 20px;
+}
+.intro h1 {
+  margin: 0 0 6px;
+  font-size: 30px;
+  line-height: 1.2;
+}
+.intro p {
+  margin: 0;
+  max-width: 560px;
+}
+.products {
+  display: grid;
+  grid-template-columns: repeat(2,196px);
+  gap: 16px;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 16px 36px;
+}
+.product {
+  overflow: hidden;
+  border-radius: 12px;
+  background: #fff;
+}
+.product svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.product div {
+  padding: 12px;
+}
+.product h2 {
+  margin: 0;
+  font-size: 17px;
+}
+.product p {
+  margin: 4px 0 10px;
+}
+.product button {
+  width: 100%;
+  min-height: 42px;
+  border: 1px solid var(--clay);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--clay);
+  font: 700 15px Arial,sans-serif;
+}
+.care {
+  background: #fff;
+  padding: 32px 16px;
+}
+.care>div {
+  max-width: 1068px;
+  margin: 0 auto;
+}
+.care h2 {
+  margin: 0 0 6px;
+  font-size: 22px;
+}
+@media (min-width:640px) {
+  .products {
+    grid-template-columns: repeat(4,1fr);
+  }
+}
+</style></head><body><header><strong>Clay and Co</strong><a href="#">Basket (2)</a></header>
+<section class="intro"><h1>Made by hand, used every day</h1><p>Everything is thrown and glazed in our workshop, so no two pieces are quite the same.</p></section>
+<section class="products"><article class="product"><svg viewBox="0 0 200 150" aria-hidden="true"><rect width="200" height="150" fill="#ead9cb"/><path d="M60 50h70v50a25 25 0 0 1-25 25H85a25 25 0 0 1-25-25z" fill="#9a3f1d"/></svg><div><h2>Morning mug</h2><p>£18</p><button type="button">Add</button></div></article><article class="product"><svg viewBox="0 0 200 150" aria-hidden="true"><rect width="200" height="150" fill="#dfe4dc"/><path d="M35 65h130a65 50 0 0 1-130 0z" fill="#4c6a55"/></svg><div><h2>Soup bowl</h2><p>£24</p><button type="button">Add</button></div></article><article class="product"><svg viewBox="0 0 200 150" aria-hidden="true"><rect width="200" height="150" fill="#e5e0ea"/><circle cx="100" cy="75" r="48" fill="#5d4a78"/></svg><div><h2>Side plate</h2><p>£16</p><button type="button">Add</button></div></article><article class="product"><svg viewBox="0 0 200 150" aria-hidden="true"><rect width="200" height="150" fill="#dce6ea"/><path d="M80 25h40v25l20 75H60l20-75z" fill="#2f5d70"/></svg><div><h2>Bud vase</h2><p>£29</p><button type="button">Add</button></div></article></section>
+<section class="care"><div><h2>Looking after it</h2><p>Our glaze is safe in the dishwasher. Avoid sudden heat, and it will outlive us all.</p></div></section></body></html>

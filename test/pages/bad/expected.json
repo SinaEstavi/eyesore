@@ -1,0 +1,338 @@
+[
+ {
+  "file": "a01-gym-landing.html",
+  "kind": "covered",
+  "selector": ".cta",
+  "text": "Book a free week",
+  "from": 320,
+  "to": 1440,
+  "cause": {
+   "selector": ".glow",
+   "property": "z-index",
+   "value": "3"
+  },
+  "words": "The 'Book a free week' button cannot be clicked, because the decorative glow lies on top of the whole hero and catches every click."
+ },
+ {
+  "file": "a02-tea-checkout.html",
+  "kind": "covered",
+  "selector": ".pay",
+  "text": "Place order",
+  "from": 320,
+  "to": 1440,
+  "cause": {
+   "selector": ".box .secure",
+   "property": "margin-top",
+   "value": "-48px"
+  },
+  "words": "The 'Place order' button is almost dead, because the empty top of the note below it is pulled up over the button."
+ },
+ {
+  "file": "a03-cabin-booking.html",
+  "kind": "covered",
+  "selector": ".request button",
+  "text": "Send booking request",
+  "from": 320,
+  "to": 720,
+  "cause": {
+   "selector": ".pricebar",
+   "property": "position",
+   "value": "fixed"
+  },
+  "words": "On phones the price bar at the bottom of the screen hides the 'Send booking request' button, even when you scroll to the very end."
+ },
+ {
+  "file": "a04-sourdough-blog.html",
+  "kind": "cut-text",
+  "selector": ".tip",
+  "text": "Before you start: feed your starter the night before",
+  "from": 320,
+  "to": 515,
+  "cause": {
+   "selector": ".tip",
+   "property": "height",
+   "value": "120px"
+  },
+  "words": "The last lines of the 'Before you start' tip are cut off by the bottom of its box."
+ },
+ {
+  "file": "a05-orders-dashboard.html",
+  "kind": "cut-text",
+  "selector": ".orders li:nth-child(2) .buyer",
+  "text": "Rosalind Fitzgerald",
+  "from": 320,
+  "to": 1440,
+  "cause": {
+   "selector": ".orders .buyer",
+   "property": "width",
+   "value": "88px"
+  },
+  "words": "The customer name Rosalind Fitzgerald is chopped off in the middle although there is plenty of free space beside it."
+ },
+ {
+  "file": "a06-design-conference.html",
+  "kind": "cut-text",
+  "selector": ".hero h1",
+  "text": "Design Systems Week returns to Lisbon",
+  "from": 320,
+  "to": 804,
+  "cause": {
+   "selector": ".hero h1",
+   "property": "height",
+   "value": "52px"
+  },
+  "words": "The big headline shows only its first line, the rest of the sentence is cut away."
+ },
+ {
+  "file": "a07-team-pricing.html",
+  "kind": "text-out",
+  "selector": ".badge",
+  "text": "Best for growing teams",
+  "from": 320,
+  "to": 1440,
+  "cause": {
+   "selector": ".badge",
+   "property": "width",
+   "value": "92px"
+  },
+  "words": "The words 'Best for growing teams' run out of the right side of their little pill."
+ },
+ {
+  "file": "a08-billing-settings.html",
+  "kind": "text-out",
+  "selector": ".exports .btn:nth-child(2)",
+  "text": "Download every invoice from this year as one archive",
+  "from": 640,
+  "to": 858,
+  "cause": {
+   "selector": ".exports .btn",
+   "property": "height",
+   "value": "48px"
+  },
+  "words": "The long label of the middle button sticks out above and below the button."
+ },
+ {
+  "file": "a09-hotel-contact.html",
+  "kind": "text-out",
+  "selector": ".contact .mail",
+  "text": "reservations@harbourlight.example",
+  "from": 800,
+  "to": 1440,
+  "cause": {
+   "selector": ".contact .mail",
+   "property": "white-space",
+   "value": "nowrap"
+  },
+  "words": "The email address runs out of the right side of the contact card."
+ },
+ {
+  "file": "a10-api-docs.html",
+  "kind": "sideways",
+  "selector": ".params",
+  "text": "",
+  "from": 320,
+  "to": 615,
+  "cause": {
+   "selector": ".params",
+   "property": "min-width",
+   "value": "600px"
+  },
+  "words": "On phones the parameter table is wider than the screen, so the whole page slides sideways."
+ },
+ {
+  "file": "a11-ceramics-shop.html",
+  "kind": "sideways",
+  "selector": ".products",
+  "text": "",
+  "from": 320,
+  "to": 423,
+  "cause": {
+   "selector": ".products",
+   "property": "grid-template-columns",
+   "value": "repeat(2,196px)"
+  },
+  "words": "On phones the two product columns do not fit, so the page scrolls sideways and the right column is cut."
+ },
+ {
+  "file": "a12-garden-newsletter.html",
+  "kind": "sideways",
+  "selector": ".signup",
+  "text": "",
+  "from": 320,
+  "to": 1055,
+  "cause": {
+   "selector": ".page .signup",
+   "property": "box-sizing",
+   "value": "content-box"
+  },
+  "words": "The green sign-up box is wider than the page and makes everything scroll sideways."
+ },
+ {
+  "file": "a13-wool-basket.html",
+  "kind": "text-on-text",
+  "selector": ".item:nth-of-type(2) .price",
+  "text": "£148.00 each",
+  "from": 320,
+  "to": 626,
+  "cause": {
+   "selector": ".item .price",
+   "property": "position",
+   "value": "absolute"
+  },
+  "words": "The price of the blanket is printed on top of the product name."
+ },
+ {
+  "file": "a14-water-charity.html",
+  "kind": "text-on-text",
+  "selector": ".hero h1",
+  "text": "Clean water for every village by 2030",
+  "from": 320,
+  "to": 789,
+  "cause": {
+   "selector": ".hero h1",
+   "property": "line-height",
+   "value": ".55"
+  },
+  "words": "The lines of the big headline run into each other as soon as it needs more than one line."
+ },
+ {
+  "file": "a15-status-page.html",
+  "kind": "text-on-text",
+  "selector": ".history .sub",
+  "text": "The last thirty days, newest first",
+  "from": 320,
+  "to": 1440,
+  "cause": {
+   "selector": ".history .sub",
+   "property": "margin-top",
+   "value": "-29px"
+  },
+  "words": "The line 'The last thirty days, newest first' is printed over the heading 'Past incidents'."
+ },
+ {
+  "file": "a16-budget-app.html",
+  "kind": "cut-by-screen",
+  "selector": ".copy",
+  "text": "Know what is left before you spend it",
+  "from": 320,
+  "to": 519,
+  "cause": {
+   "selector": ".copy",
+   "property": "min-width",
+   "value": "500px"
+  },
+  "words": "On phones the headline and the text next to it disappear behind the right edge of the screen, and you cannot scroll to them."
+ },
+ {
+  "file": "a17-travel-magazine.html",
+  "kind": "cut-by-screen",
+  "selector": "article blockquote",
+  "text": "You do not fall asleep on this train. You are slowly put away, like a good coat.",
+  "from": 320,
+  "to": 783,
+  "cause": {
+   "selector": "article blockquote",
+   "property": "margin-left",
+   "value": "-72px"
+  },
+  "words": "The red quote starts outside the left edge of the screen, so the first letters of each line are missing."
+ },
+ {
+  "file": "a18-recipe-filters.html",
+  "kind": "cut-by-screen",
+  "selector": ".chips",
+  "text": "Baking",
+  "from": 320,
+  "to": 703,
+  "cause": {
+   "selector": ".chips",
+   "property": "flex-wrap",
+   "value": "nowrap"
+  },
+  "words": "The filter buttons run off the right side of the screen and the last ones cannot be reached."
+ },
+ {
+  "file": "a19-webhook-settings.html",
+  "kind": "squeezed",
+  "selector": ".hook .info",
+  "text": "Delivery address We post every change to this address.",
+  "from": 720,
+  "to": 775,
+  "cause": {
+   "selector": ".hook .control",
+   "property": "flex",
+   "value": "0 0 380px"
+  },
+  "words": "The text beside the address field is squeezed into a sliver with only a few letters on each line."
+ },
+ {
+  "file": "a20-studio-reviews.html",
+  "kind": "squeezed",
+  "selector": ".review .words",
+  "text": "They listened first and drew later.",
+  "from": 320,
+  "to": 1440,
+  "cause": {
+   "selector": ".review .words",
+   "property": "max-width",
+   "value": "6ch"
+  },
+  "words": "The customer quote is a very thin strip with a few letters on each line, while the rest of the row is empty."
+ },
+ {
+  "file": "a21-ticket-terms.html",
+  "kind": "squeezed",
+  "selector": ".terms",
+  "text": "Tickets can be passed on to a friend until the day before the festival.",
+  "from": 320,
+  "to": 500,
+  "cause": {
+   "selector": ".terms",
+   "property": "column-count",
+   "value": "5"
+  },
+  "words": "On phones the small print is split into five tiny columns with only a few letters on each line."
+ },
+ {
+  "file": "a22-project-tabs.html",
+  "kind": "lonely-wrap",
+  "selector": ".tabs .tab:nth-child(5)",
+  "text": "People",
+  "from": 641,
+  "to": 781,
+  "cause": {
+   "selector": ".tabs .tab",
+   "property": "min-width",
+   "value": "142px"
+  },
+  "words": "The 'People' tab falls alone onto a second line under the other four tabs."
+ },
+ {
+  "file": "a23-lighting-store.html",
+  "kind": "lonely-wrap",
+  "selector": ".menu a:nth-child(6)",
+  "text": "Contact",
+  "from": 768,
+  "to": 870,
+  "cause": {
+   "selector": ".menu",
+   "property": "gap",
+   "value": "4px 88px"
+  },
+  "words": "In the menu 'Contact' drops alone onto a second line on tablet widths."
+ },
+ {
+  "file": "a24-invoice-actions.html",
+  "kind": "lonely-wrap",
+  "selector": ".actions .btn:nth-child(4)",
+  "text": "Archive",
+  "from": 480,
+  "to": 615,
+  "cause": {
+   "selector": ".actions .btn",
+   "property": "padding",
+   "value": "12px 40px"
+  },
+  "words": "The 'Archive' button falls alone onto a second line below the other three buttons."
+ }
+]

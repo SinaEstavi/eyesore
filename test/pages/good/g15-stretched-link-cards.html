@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Day walks from the station</title>
+<style>
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font: 16px/1.55 system-ui,sans-serif;
+  color: #1d2a1f;
+  background: #f2f6ef;
+}
+main {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 36px 16px 60px;
+}
+h1 {
+  font-size: clamp(1.7rem,5vw,2.6rem);
+  line-height: 1.2;
+  margin: 0 0 8px;
+}
+.lead {
+  margin: 0 0 28px;
+  max-width: 58ch;
+  color: #47584a;
+}
+.walks {
+  display: grid;
+  grid-template-columns: repeat(auto-fill,minmax(270px,1fr));
+  gap: 20px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.walk {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid #cfdccb;
+  border-radius: 14px;
+  overflow: hidden;
+  transition: box-shadow .15s;
+}
+.walk:hover {
+  box-shadow: 0 10px 26px rgba(29,42,31,.16);
+}
+.walk svg {
+  display: block;
+  width: 100%;
+  height: 130px;
+}
+.body {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.body h2 {
+  margin: 0 0 6px;
+  font-size: 1.12rem;
+  line-height: 1.35;
+}
+.body h2 a {
+  display: inline-block;
+  padding: 2px 0;
+  color: #1d2a1f;
+  text-decoration: none;
+}
+.body h2 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.body h2 a:focus-visible::after {
+  outline: 3px solid #2f6b3a;
+  outline-offset: -3px;
+  border-radius: 14px;
+}
+.body p {
+  margin: 0 0 14px;
+  color: #47584a;
+}
+.info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: auto;
+  font-size: 14px;
+  color: #47584a;
+}
+.save {
+  position: relative;
+  z-index: 2;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid #2f6b3a;
+  border-radius: 8px;
+  background: #fff;
+  color: #245a2f;
+  font: 600 14px/1 system-ui,sans-serif;
+  cursor: pointer;
+}
+</style></head><body><main><h1>Day walks from the station</h1><p class="lead">Every route starts and ends at a platform, so you can walk one way and take the train back.</p><ul class="walks">
+<li class="walk"><svg viewBox="0 0 300 130" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="130" fill="#cfe6f2"/><path d="M0 130V90l80-50 70 45 60-30 90 50v25z" fill="#4f7f4d"/></svg><div class="body"><h2><a href="#">Ridge and reservoir</a></h2><p>A steady climb, then two hours of open views with the water below you.</p><div class="info"><span>14 km, 5 hours</span><button class="save" type="button">Save</button></div></div></li>
+<li class="walk"><svg viewBox="0 0 300 130" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="130" fill="#f6e3bf"/><path d="M0 85q75-30 150 0t150 0v45H0z" fill="#b98a3c"/></svg><div class="body"><h2><a href="#">Barley fields to the mill</a></h2><p>Flat and quiet. The café at the mill closes at four, so start early.</p><div class="info"><span>9 km, 3 hours</span><button class="save" type="button">Save</button></div></div></li>
+<li class="walk"><svg viewBox="0 0 300 130" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="130" fill="#dfe9d8"/><path d="M50 130V50l25-30 25 30v80zM140 130V60l25-30 25 30v70zM220 130V45l25-30 25 30v85z" fill="#2f5b3b"/></svg><div class="body"><h2><a href="#">Old pine forest circle</a></h2><p>Soft ground, deep shade and a wooden shelter halfway round for lunch.</p><div class="info"><span>11 km, 4 hours</span><button class="save" type="button">Save</button></div></div></li>
+</ul></main></body></html>

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clay evenings</title>
+<style>
+:root { --clay: #9a4a2b; --sand: #f7efe6; --ink: #2b211c; }
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: var(--sand); font: 17px/1.6 Palatino, Georgia, serif; }
+.container { max-width: 1000px; margin: 0 auto; padding: 32px 20px; }
+.title { margin: 0 0 12px; font-size: 32px; line-height: 1.2; }
+.picture {
+  margin: 24px 0;
+  height: 200px;
+  border-radius: 16px;
+  background: linear-gradient(120deg, #c9825f, #8f4326);
+  transform: translateX(80px);
+}
+.dates { display: grid; gap: 12px; padding: 0; margin: 0; list-style: none; }
+.dates li { padding: 14px 16px; background: #fff; border-left: 5px solid var(--clay); }
+.dates b { display: block; }
+.book { display: inline-block; margin-top: 20px; padding: 12px 22px; background: var(--clay); color: #fff; border-radius: 999px; text-decoration: none; }
+.band { background: #2b211c; color: #f7efe6; }
+.band .container { padding-block: 24px; }
+.band p { margin: 0; }
+</style>
+</head>
+<body>
+<main class="container">
+  <h1 class="title">Clay evenings for beginners</h1>
+  <p>Two hours, one lump of clay and somebody patient beside you. You take home what you make, glazed and fired, three weeks later.</p>
+  <div class="picture" role="img" aria-label="Warm clay colours"></div>
+  <ul class="dates"><li><b>Tuesday</b>Bowls and cups on the wheel</li><li><b>Wednesday</b>Hand building without a wheel</li><li><b>Thursday</b>Glazing and a glass of wine</li></ul>
+  <a class="book" href="#book">Pick an evening</a>
+</main>
+<footer class="band"><div class="container"><p>The studio is behind the green gate at 8 Kiln Street.</p></div></footer>
+</body>
+</html>

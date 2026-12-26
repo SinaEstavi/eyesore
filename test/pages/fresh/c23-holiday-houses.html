@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Holiday houses</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.5 "Gill Sans", Calibri, sans-serif; color: #2a2a2a; background: #f5f2ec; }
+.intro, .houses, .notes { max-width: 1080px; margin: 0 auto; padding: 24px 20px; }
+.intro h1 { margin: 0 0 6px; font-size: 30px; line-height: 1.2; }
+.intro p { margin: 0; }
+.houses { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+.house { background: #fff; border-radius: 12px; overflow: hidden; }
+.house__photo {
+  display: block;
+  width: 100%;
+  height: 420px;
+}
+.house__body { padding: 16px; }
+.house__body h2 { margin: 0 0 6px; font-size: 19px; }
+.house__body p { margin: 0; }
+.notes h2 { margin: 0 0 8px; font-size: 20px; }
+.notes ul { margin: 0; padding-left: 20px; }
+</style>
+</head>
+<body>
+<header class="intro"><h1>Two houses by the sea</h1><p>Rented by the week, cleaned by us, loved by dogs.</p></header>
+<main class="houses">
+  <article class="house"><img class="house__photo" alt="White house under a round sun" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='320' viewBox='0 0 480 320' preserveAspectRatio='none'%3E%3Crect width='480' height='320' fill='%2391c4e4'/%3E%3Ccircle cx='380' cy='80' r='44' fill='%23ffd34d'/%3E%3Crect x='120' y='150' width='160' height='120' fill='%23fff'/%3E%3Cpath d='M100 150L200 80L300 150Z' fill='%23b3412e'/%3E%3Crect y='270' width='480' height='50' fill='%23d9c08a'/%3E%3C/svg%3E"><div class="house__body"><h2>The white house</h2><p>Sleeps four. Forty steps to the water.</p></div></article>
+  <article class="house"><img class="house__photo" alt="Red cabin beside a round tree" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='320' viewBox='0 0 480 320' preserveAspectRatio='none'%3E%3Crect width='480' height='320' fill='%23cfe6ee'/%3E%3Crect x='70' y='140' width='180' height='130' fill='%23a33327'/%3E%3Ccircle cx='350' cy='160' r='70' fill='%233f7d3a'/%3E%3Crect x='342' y='220' width='16' height='50' fill='%235a3a12'/%3E%3Crect y='270' width='480' height='50' fill='%2389a95f'/%3E%3C/svg%3E"><div class="house__body"><h2>The red cabin</h2><p>Sleeps two, or three if one is small.</p></div></article>
+</main>
+<section class="notes"><h2>Included</h2><ul><li>Bed linen and towels</li><li>Firewood from October to April</li><li>A kite, slightly repaired</li></ul></section>
+</body>
+</html>

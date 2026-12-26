@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Opening hours: Millbrook Library</title>
+<style>
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font: 17px/1.6 system-ui,sans-serif;
+  color: #22223a;
+  background: #fff;
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 8px;
+  background: #22223a;
+  color: #fff;
+  padding: 12px 18px;
+  border-radius: 8px;
+  z-index: 10;
+}
+.skip-link:focus {
+  left: 16px;
+}
+header {
+  background: #f0eefc;
+  padding: 20px 16px;
+}
+.w {
+  max-width: 760px;
+  margin: 0 auto;
+}
+header .w {
+  max-width: 728px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.brand {
+  font-weight: 800;
+  font-size: 18px;
+}
+.icon {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  border: 1px solid #a9a3d8;
+  background: #fff;
+  color: #22223a;
+  cursor: pointer;
+}
+main {
+  padding: 32px 16px 56px;
+}
+h1 {
+  font-size: clamp(1.7rem,5vw,2.5rem);
+  line-height: 1.2;
+  margin: 0 0 10px;
+}
+.note {
+  margin: 0 0 24px;
+  color: #4c4c69;
+}
+dl {
+  margin: 0;
+  border-top: 1px solid #d9d6ee;
+}
+dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid #d9d6ee;
+}
+dt {
+  font-weight: 600;
+}
+dd {
+  margin: 0;
+  text-align: right;
+}
+.ask {
+  margin-top: 36px;
+  padding: 20px;
+  background: #f7f6fd;
+  border-radius: 14px;
+}
+.ask h2 {
+  margin: 0 0 12px;
+  font-size: 1.25rem;
+}
+.ask form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.ask input {
+  flex: 1 1 200px;
+  min-width: 0;
+  height: 46px;
+  padding: 0 12px;
+  border: 1px solid #8d88b8;
+  border-radius: 8px;
+  font: inherit;
+}
+.ask button {
+  flex: 0 0 auto;
+  min-height: 46px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 8px;
+  background: #46389c;
+  color: #fff;
+  font: 600 16px/1 system-ui,sans-serif;
+  cursor: pointer;
+}
+</style></head><body>
+<a class="skip-link" href="#hours">Skip to the opening hours</a>
+<header><div class="w"><span class="brand">Millbrook Library</span><button class="icon" type="button"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg><span class="visually-hidden">Search the whole library catalogue</span></button></div></header>
+<main class="w" id="hours"><h1>Opening hours</h1><p class="note">The reading room stays open one hour longer on Thursdays during school terms.</p>
+<h2 class="visually-hidden">Hours for each day of the week</h2>
+<dl><div><dt>Monday</dt><dd>Closed</dd></div><div><dt>Tuesday</dt><dd>10.00 to 18.00</dd></div><div><dt>Wednesday</dt><dd>10.00 to 18.00</dd></div><div><dt>Thursday</dt><dd>10.00 to 20.00</dd></div><div><dt>Friday</dt><dd>10.00 to 18.00</dd></div><div><dt>Saturday</dt><dd>9.00 to 16.00</dd></div><div><dt>Sunday</dt><dd>Closed</dd></div></dl>
+<section class="ask"><h2>Get a note before holidays</h2><form onsubmit="return false"><label class="visually-hidden" for="mail">Your email address for holiday notices</label><input id="mail" type="email" placeholder="Email address"><button type="submit">Sign up</button></form></section></main>
+</body></html>

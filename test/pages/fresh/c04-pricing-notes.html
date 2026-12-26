@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plans - Ledgerly</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; font-size: 16px; line-height: 1.5; color: #1f2937; background: #f8fafc; }
+.page { max-width: 1040px; margin: 0 auto; padding: 32px 20px; }
+.page__title { margin: 0 0 8px; font-size: 30px; line-height: 1.2; }
+.page__sub { margin: 0 0 28px; color: #475569; }
+.plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+.plan { padding: 22px; background: #fff; border: 1px solid #dbe3ec; border-radius: 14px; }
+.plan__name { margin: 0 0 4px; font-size: 18px; }
+.plan__price { margin: 0 0 12px; font-size: 26px; font-weight: 700; }
+.plan__note {
+  margin: 0 0 16px;
+  height: 46px;
+  overflow: hidden;
+  font-size: 15px;
+  color: #334155;
+}
+.plan__button { display: block; padding: 11px 16px; border-radius: 8px; background: #1d4ed8; color: #fff; text-align: center; text-decoration: none; }
+.faq { margin-top: 36px; }
+.faq h2 { font-size: 22px; margin: 0 0 12px; }
+.faq dt { font-weight: 600; }
+.faq dd { margin: 4px 0 16px; }
+</style>
+</head>
+<body>
+<div class="page">
+  <h1 class="page__title">Simple plans</h1>
+  <p class="page__sub">Change or stop whenever you like. Prices are per month.</p>
+  <section class="plans">
+    <div class="plan"><h2 class="plan__name">Solo</h2><p class="plan__price">9 euro</p><p class="plan__note">For one person who sends a few invoices a month, wants them to look tidy, and would like a gentle reminder to go out on its own when a client forgets to pay on time.</p><a class="plan__button" href="#solo">Start with Solo</a></div>
+    <div class="plan"><h2 class="plan__name">Studio</h2><p class="plan__price">24 euro</p><p class="plan__note">For small teams of up to six people who share clients, need to see who sent what and when, and want the monthly report to land in the accountant's inbox by itself.</p><a class="plan__button" href="#studio">Start with Studio</a></div>
+    <div class="plan"><h2 class="plan__name">Firm</h2><p class="plan__price">60 euro</p><p class="plan__note">For firms that keep the books of other businesses, with separate folders for every client, roles for every colleague, and a full history of each change that was made.</p><a class="plan__button" href="#firm">Start with Firm</a></div>
+  </section>
+  <section class="faq"><h2>Questions</h2><dl><dt>Can I move between plans?</dt><dd>Yes. The change starts with your next invoice.</dd><dt>Do you keep my data?</dt><dd>For ninety days after you leave, then it is erased.</dd></dl></section>
+</div>
+</body>
+</html>

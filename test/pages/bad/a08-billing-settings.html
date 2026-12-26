@@ -1,0 +1,88 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Billing settings</title><style>
+:root {
+  --teal: #0f5c63;
+  --line: #cfdcdd;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font: 16px/1.5 Arial,Helvetica,sans-serif;
+  color: #1b2b2d;
+  background: #f2f6f6;
+}
+header {
+  background: var(--teal);
+  color: #fff;
+  padding: 16px 20px;
+  font-weight: 700;
+}
+main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+h1 {
+  margin: 0 0 16px;
+  font-size: 28px;
+}
+.card {
+  margin-bottom: 20px;
+  padding: 20px 16px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.card h2 {
+  margin: 0 0 6px;
+  font-size: 19px;
+}
+.card p {
+  margin: 0 0 16px;
+  color: #455658;
+}
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 48px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--teal);
+  color: #fff;
+  font: 700 16px/22px Arial,sans-serif;
+  text-align: center;
+}
+.exports {
+  display: grid;
+  gap: 16px;
+}
+.exports .btn {
+  height: 48px;
+}
+dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px 20px;
+  margin: 0;
+}
+dt {
+  color: #455658;
+}
+dd {
+  margin: 0;
+  font-weight: 700;
+}
+@media (min-width:640px) {
+  .exports {
+    grid-template-columns: repeat(3,1fr);
+  }
+}
+</style></head><body><header>Tidewater Accounts</header><main><h1>Billing</h1>
+<section class="card"><h2>Current plan</h2><dl><dt>Plan</dt><dd>Studio, yearly</dd><dt>Renews</dt><dd>14 March</dd><dt>Seats</dt><dd>12 of 15 used</dd></dl></section>
+<section class="card"><h2>Invoices</h2><p>Get copies for your bookkeeper. Files are ready in a few seconds.</p><div class="exports"><button class="btn" type="button">Email a copy</button><button class="btn" type="button">Download every invoice from this year as one archive</button><button class="btn" type="button">Print summary</button></div></section>
+<section class="card"><h2>Billing contact</h2><p>We send receipts to Marta Lindqvist. You can add a second person if your accountant needs them too.</p><button class="btn" type="button">Change contact</button></section>
+</main></body></html>

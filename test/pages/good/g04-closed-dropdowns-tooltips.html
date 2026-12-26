@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Draftboard editor</title>
+<style>
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font: 16px/1.6 system-ui,sans-serif;
+  color: #1d2430;
+  background: #eef1f6;
+}
+.menubar {
+  position: relative;
+  background: #1f2a44;
+  color: #fff;
+}
+.menubar ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.menubar>ul {
+  display: flex;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 4px 12px;
+}
+.menubar button {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: #fff;
+  font: 600 15px/1 system-ui,sans-serif;
+  cursor: pointer;
+}
+.menubar button:hover {
+  background: #33416a;
+}
+.drop {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  top: 100%;
+  background: #fff;
+  color: #1d2430;
+  border-radius: 0 0 10px 10px;
+  box-shadow: 0 14px 34px rgba(20,28,48,.25);
+  padding: 8px!important;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px);
+  transition: .15s;
+  z-index: 10;
+}
+li.open .drop {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+.drop a {
+  display: block;
+  padding: 10px 12px;
+  color: #1d2430;
+  text-decoration: none;
+  border-radius: 6px;
+}
+.drop a:hover {
+  background: #eef1f6;
+}
+@media(min-width:640px) {
+  .menubar li {
+    position: relative;
+  }
+  .drop {
+    left: 0;
+    right: auto;
+    width: 220px;
+  }
+}
+.tools {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 16px;
+  background: #fff;
+  border-bottom: 1px solid #d6dbe6;
+}
+.tool {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #c3cad9;
+  border-radius: 8px;
+  background: #fff;
+  color: #1d2430;
+  font: 700 16px/1 Georgia,serif;
+  cursor: pointer;
+}
+.tip {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 8px);
+  transform: translateX(-50%);
+  background: #1d2430;
+  color: #fff;
+  font: 500 13px/1 system-ui,sans-serif;
+  padding: 7px 9px;
+  border-radius: 6px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .15s;
+  z-index: 5;
+}
+.tool:hover .tip,.tool:focus-visible .tip {
+  opacity: 1;
+}
+.sheet {
+  max-width: 720px;
+  margin: 28px auto;
+  background: #fff;
+  border: 1px solid #d6dbe6;
+  border-radius: 10px;
+  padding: clamp(20px,5vw,48px);
+}
+.wrap {
+  padding: 0 16px 32px;
+}
+h1 {
+  font-size: clamp(1.6rem,4.5vw,2.3rem);
+  line-height: 1.2;
+  margin: 0 0 14px;
+}
+.sheet p {
+  margin: 0 0 16px;
+}
+.sheet p:last-child {
+  margin: 0;
+  color: #4b5568;
+  font-size: 15px;
+}
+</style></head><body>
+<nav class="menubar" aria-label="Editor"><ul>
+<li><button type="button" aria-expanded="false">File</button><ul class="drop"><li><a href="#">New draft</a></li><li><a href="#">Open recent</a></li><li><a href="#">Export as PDF</a></li></ul></li>
+<li><button type="button" aria-expanded="false">Edit</button><ul class="drop"><li><a href="#">Undo last change</a></li><li><a href="#">Find and replace</a></li></ul></li>
+<li><button type="button" aria-expanded="false">Share</button><ul class="drop"><li><a href="#">Invite a reader</a></li><li><a href="#">Copy the link</a></li></ul></li></ul></nav>
+<div class="tools" role="toolbar" aria-label="Formatting">
+<button class="tool" type="button">B<span class="tip" role="tooltip">Bold</span></button><button class="tool" type="button"><i>I</i><span class="tip" role="tooltip">Italic</span></button><button class="tool" type="button">H<span class="tip" role="tooltip">Heading</span></button><button class="tool" type="button">“<span class="tip" role="tooltip">Quote</span></button><button class="tool" type="button">↺<span class="tip" role="tooltip">Undo</span></button></div>
+<div class="wrap"><main class="sheet"><h1>Minutes of the allotment meeting</h1><p>Eleven members came. The water tank was fixed in March and has not leaked since, so the spare parts will be sold at the summer fair.</p><p>Plot fourteen is free from June. Two people on the waiting list have been told and will visit on Sunday morning.</p><p>Next meeting: the first Tuesday in July, at seven in the hut.</p><p>Last saved four minutes ago</p></main></div>
+<script>
+document.querySelectorAll('.menubar>ul>li>button').forEach(b=>b.addEventListener('click',()=>{const li=b.parentNode,on=li.classList.contains('open');document.querySelectorAll('.menubar li.open').forEach(x=>{x.classList.remove('open');x.firstElementChild.setAttribute('aria-expanded','false')});if(!on){li.classList.add('open');b.setAttribute('aria-expanded','true')}}));
+</script></body></html>

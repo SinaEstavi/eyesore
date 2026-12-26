@@ -1,0 +1,90 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Harbour Light Hotel - Contact</title><style>
+:root {
+  --navy: #17324d;
+  --shell: #f6f3ee;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font: 16px/1.6 Arial,Helvetica,sans-serif;
+  color: #22303d;
+  background: #fff;
+}
+header {
+  padding: 18px 20px;
+  background: var(--navy);
+  color: #fff;
+  font-size: 19px;
+  font-weight: 700;
+}
+.layout {
+  display: grid;
+  gap: 28px;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 32px 16px;
+}
+.contact {
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--shell);
+  overflow-wrap: anywhere;
+}
+.contact h2 {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+.contact p {
+  margin: 0 0 10px;
+  font-size: 15px;
+}
+.contact .mail {
+  white-space: nowrap;
+}
+.about h1 {
+  margin: 0 0 10px;
+  font-size: 32px;
+  line-height: 1.2;
+}
+.about h2 {
+  margin: 28px 0 8px;
+  font-size: 22px;
+}
+.about p {
+  margin: 0 0 14px;
+}
+.rooms {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.rooms li {
+  padding: 16px;
+  border: 1px solid #d9d4ca;
+  border-radius: 10px;
+}
+footer {
+  padding: 20px;
+  border-top: 1px solid #d9d4ca;
+  text-align: center;
+  font-size: 14px;
+  color: #4d5a66;
+}
+@media (min-width:800px) {
+  .layout {
+    grid-template-columns: 200px minmax(0,1fr);
+    gap: 88px;
+    align-items: start;
+  }
+  .rooms {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+</style></head><body><header>Harbour Light Hotel</header>
+<div class="layout"><aside class="contact"><h2>Reach us</h2><p>Quay Road 8, Whitby</p><p>01632 960 188</p><p class="mail">reservations@harbourlight.example</p><p>Reception is open day and night.</p></aside>
+<main class="about"><h1>Come in from the wind</h1><p>We are a family hotel with nineteen rooms, right above the old fish market. Breakfast is served until eleven, because holidays should not need an alarm clock.</p><h2>Rooms</h2><ul class="rooms"><li><strong>Harbour view</strong><br>Wide bed, window seat, and boats all morning.</li><li><strong>Garden side</strong><br>Quieter, a little smaller, and good for light sleepers.</li></ul><h2>Getting here</h2><p>The station is a flat ten minute walk. If you drive, tell us in advance and we will keep a space in the yard behind the hotel.</p></main></div>
+<footer>Harbour Light Hotel, open all year</footer></body></html>

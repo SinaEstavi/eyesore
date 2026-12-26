@@ -1,0 +1,13 @@
+{
+  "name": "eyesore",
+  "version": "0.1.0",
+  "description": "Finds what looks broken on a web page, says it in words, and names the CSS line that does it. Eyes for coding agents.",
+  "type": "module",
+  "bin": { "eyesore": "bin/eyesore.mjs" },
+  "files": ["bin", "src", "skills", "README.md", "LICENSE"],
+  "engines": { "node": ">=20" },
+  "scripts": { "test": "node --test --test-concurrency=1 test/look.test.mjs test/eyesore.test.mjs test/command.test.mjs" },
+  "keywords": ["css", "layout", "responsive", "ui", "visual-testing", "ai-agents", "claude-code", "codex", "cursor", "agent-skill", "vibe-coding", "debugging"],
+  "author": "Sina Estavi",
+  "license": "MIT"
+}

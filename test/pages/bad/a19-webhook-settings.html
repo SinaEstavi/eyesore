@@ -1,0 +1,109 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Workspace settings</title><style>
+:root {
+  --accent: #4338ca;
+  --line: #dcdff0;
+  --muted: #535a78;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font: 15px/1.5 Arial,Helvetica,sans-serif;
+  color: #1e2138;
+  background: #f6f7fc;
+}
+.app {
+  display: grid;
+  gap: 20px;
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 20px;
+}
+.menu {
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: #fff;
+}
+.menu a {
+  display: block;
+  padding: 8px 0;
+  color: #1e2138;
+  text-decoration: none;
+}
+.menu a.here {
+  color: var(--accent);
+  font-weight: 700;
+}
+.panel {
+  padding: 20px;
+  border-radius: 12px;
+  background: #fff;
+}
+.panel h1 {
+  margin: 0 0 8px;
+  font-size: 24px;
+}
+.row {
+  display: grid;
+  gap: 10px;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+}
+.info {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.info b {
+  display: block;
+}
+.info span {
+  color: var(--muted);
+}
+.control input {
+  width: 100%;
+  height: 42px;
+  padding: 0 12px;
+  border: 1px solid #767d9c;
+  border-radius: 8px;
+  font: inherit;
+}
+.control button {
+  min-height: 42px;
+  padding: 0 18px;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--accent);
+  font: 700 15px Arial,sans-serif;
+}
+.save {
+  min-height: 46px;
+  margin-top: 8px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #fff;
+  font: 700 15px Arial,sans-serif;
+}
+@media (min-width:720px) {
+  .app {
+    grid-template-columns: 200px minmax(0,1fr);
+  }
+  .row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .hook .control {
+    flex: 0 0 380px;
+  }
+}
+</style></head><body><div class="app"><nav class="menu"><a href="#">General</a><a href="#">Members</a><a class="here" href="#">Connections</a><a href="#">Billing</a></nav>
+<main class="panel"><h1>Connections</h1><p>Send events from this workspace to the other tools you use.</p>
+<div class="row"><div class="info"><b>Calendar</b><span>Shows due dates next to your meetings.</span></div><div class="control"><button type="button">Connect</button></div></div>
+<div class="row hook"><div class="info"><b>Delivery address</b><span>We post every change to this address.</span></div><div class="control"><input aria-label="Delivery address" value="https://hooks.example/in"></div></div>
+<div class="row"><div class="info"><b>Weekly export</b><span>A file with all tasks, every Monday morning.</span></div><div class="control"><button type="button">Turn on</button></div></div>
+<button class="save" type="button">Save changes</button></main></div></body></html>

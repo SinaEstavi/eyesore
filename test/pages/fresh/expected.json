@@ -1,0 +1,340 @@
+[
+ {
+  "file": "c01-bakery-hero.html",
+  "kind": "covered",
+  "selector": ".hero__cta",
+  "text": "Order for tomorrow",
+  "from": 320,
+  "to": 1440,
+  "cause": {
+   "selector": ".perks",
+   "property": "margin-top",
+   "value": "-60px"
+  },
+  "words": "The white perks section is pulled up over the order button, so most of the button is hidden and cannot be clicked."
+ },
+ {
+  "file": "c02-recipe-cards.html",
+  "kind": "covered",
+  "selector": ".recipe .save",
+  "text": "Save recipe",
+  "from": 320,
+  "to": 1440,
+  "cause": {
+   "selector": "&::after",
+   "property": "z-index",
+   "value": "3"
+  },
+  "words": "The invisible stretched link of the card title lies on top of the Save button, so a click opens the recipe instead of saving it."
+ },
+ {
+  "file": "c03-lesson-tiles.html",
+  "kind": "covered",
+  "selector": ".lesson__play",
+  "text": "▶",
+  "from": 320,
+  "to": 1440,
+  "cause": {
+   "selector": ".lesson__caption",
+   "property": "top",
+   "value": "0"
+  },
+  "words": "The caption layer fills the whole tile and lies over the play button, so the button cannot be clicked."
+ },
+ {
+  "file": "c04-pricing-notes.html",
+  "kind": "cut-text",
+  "selector": ".plan__note",
+  "text": "For one person who sends a few invoices a month",
+  "from": 320,
+  "to": 1440,
+  "cause": {
+   "selector": ".plan__note",
+   "property": "height",
+   "value": "46px"
+  },
+  "words": "The plan description is cut off after two lines; the rest of the text is missing without any sign."
+ },
+ {
+  "file": "c05-ferry-notice.html",
+  "kind": "cut-text",
+  "selector": ".whitespace-nowrap",
+  "text": "Strong wind on Friday: the last boat back from Gull Island now leaves at 16:30 instead of 18:15.",
+  "from": 320,
+  "to": 690,
+  "cause": {
+   "selector": ".whitespace-nowrap",
+   "property": "white-space",
+   "value": "nowrap"
+  },
+  "words": "The wind notice stays on one line and is cut off at the right edge, so the new departure time is lost."
+ },
+ {
+  "file": "c06-market-stalls.html",
+  "kind": "cut-text",
+  "selector": ".stall h2",
+  "text": "Honey and wax",
+  "from": 320,
+  "to": 1440,
+  "cause": {
+   "selector": ".stall h2",
+   "property": "text-indent",
+   "value": "-36px"
+  },
+  "words": "The first letters of every stall name are cut off at the left edge of the card."
+ },
+ {
+  "file": "c07-tool-library.html",
+  "kind": "text-out",
+  "selector": ".reserve-link",
+  "text": "Reserve for this weekend",
+  "from": 320,
+  "to": 1440,
+  "cause": {
+   "selector": ".reserve-link",
+   "property": "width",
+   "value": "130px"
+  },
+  "words": "The label of the reserve button is longer than the button and sticks out over its right border."
+ },
+ {
+  "file": "c08-shop-badges.html",
+  "kind": "text-out",
+  "selector": ".c-badge",
+  "text": "Free returns within 60 days, postage paid both ways",
+  "from": 320,
+  "to": 425,
+  "cause": {
+   "selector": ".c-badge",
+   "property": "height",
+   "value": "26px"
+  },
+  "words": "On phones the badge text wraps to a second line that hangs out below the green badge."
+ },
+ {
+  "file": "c09-allotment-form.html",
+  "kind": "sideways",
+  "selector": ".signup",
+  "text": "Your name",
+  "from": 320,
+  "to": 679,
+  "cause": {
+   "selector": ".signup",
+   "property": "min-width",
+   "value": "640px"
+  },
+  "words": "The form never gets narrower than 640 px, so on phones and small tablets the whole page scrolls sideways."
+ },
+ {
+  "file": "c10-night-trains.html",
+  "kind": "sideways",
+  "selector": ".routes__list",
+  "text": "Oslo to Bergen",
+  "from": 320,
+  "to": 859,
+  "cause": {
+   "selector": ".routes__list",
+   "property": "grid-template-columns",
+   "value": "repeat(3, 260px)"
+  },
+  "words": "The three route cards always stand side by side at a fixed width, so the page scrolls sideways on narrow screens."
+ },
+ {
+  "file": "c11-clay-evenings.html",
+  "kind": "sideways",
+  "selector": ".picture",
+  "text": "",
+  "from": 320,
+  "to": 1119,
+  "cause": {
+   "selector": ".picture",
+   "property": "transform",
+   "value": "translateX(80px)"
+  },
+  "words": "The picture is pushed to the right past the edge of the page, so the page scrolls sideways."
+ },
+ {
+  "file": "c12-writing-cabins.html",
+  "kind": "text-on-text",
+  "selector": ".lead-block h1",
+  "text": "Quiet cabins for people who write long books",
+  "from": 320,
+  "to": 1440,
+  "cause": {
+   "selector": ".lead-block h1",
+   "property": "line-height",
+   "value": ".6"
+  },
+  "words": "The lines of the big heading run into each other when it wraps."
+ },
+ {
+  "file": "c13-cistern-hall.html",
+  "kind": "text-on-text",
+  "selector": ".agenda-price",
+  "text": "from 18 euro",
+  "from": 320,
+  "to": 1440,
+  "cause": {
+   "selector": "& .agenda-price",
+   "property": "position",
+   "value": "absolute"
+  },
+  "words": "The price is printed on top of the end of the event title."
+ },
+ {
+  "file": "c14-harbour-walk.html",
+  "kind": "text-on-text",
+  "selector": ".stop__place",
+  "text": "Corner of Quay Street",
+  "from": 320,
+  "to": 1440,
+  "cause": {
+   "selector": ".stop__place",
+   "property": "grid-row",
+   "value": "1"
+  },
+  "words": "The address of each stop is printed on top of the name of the stop."
+ },
+ {
+  "file": "c15-sleep-notes.html",
+  "kind": "cut-by-screen",
+  "selector": ".key-point",
+  "text": "Get up at the same hour every day, even after a bad night. The rest follows from that.",
+  "from": 320,
+  "to": 807,
+  "cause": {
+   "selector": ".key-point",
+   "property": "margin-left",
+   "value": "-44px"
+  },
+  "words": "The blue box starts left of the screen, so the beginning of its lines is cut off and nobody can scroll there.",
+  "shows": false,
+  "note": "A stronger rule (.article p) overrides the planted line, so nothing is wrong on this page. It counts as a healthy page."
+ },
+ {
+  "file": "c16-rtl-visa-steps.html",
+  "kind": "cut-by-screen",
+  "selector": ".steps",
+  "text": "ثبت نام",
+  "from": 320,
+  "to": 599,
+  "cause": {
+   "selector": ".steps",
+   "property": "min-width",
+   "value": "560px"
+  },
+  "words": "The steps are wider than a phone, their left part lies beyond the screen edge and the page does not scroll sideways."
+ },
+ {
+  "file": "c17-garden-diary.html",
+  "kind": "squeezed",
+  "selector": ".entry__text",
+  "text": "Red, a little crooked, and two weeks early.",
+  "from": 320,
+  "to": 380,
+  "cause": {
+   "selector": ".entry__photo",
+   "property": "flex",
+   "value": "0 0 210px"
+  },
+  "words": "The photo keeps its full width on phones, so the text beside it has room for only a few letters per line."
+ },
+ {
+  "file": "c18-village-history.html",
+  "kind": "squeezed",
+  "selector": ".story",
+  "text": "Until 1862 the only way over the river was a flat boat pulled along a chain.",
+  "from": 320,
+  "to": 500,
+  "cause": {
+   "selector": ".story",
+   "property": "column-count",
+   "value": "5"
+  },
+  "words": "The story is split into five columns even on a phone, so each line holds only a few letters."
+ },
+ {
+  "file": "c19-swim-club.html",
+  "kind": "lonely-wrap",
+  "selector": ".tab:last-child",
+  "text": "About",
+  "from": 600,
+  "to": 711,
+  "cause": {
+   "selector": ".tab",
+   "property": "min-width",
+   "value": "128px"
+  },
+  "words": "The last tab, About, falls alone onto a second line on small tablets."
+ },
+ {
+  "file": "c20-tea-choice.html",
+  "kind": "lonely-wrap",
+  "selector": ".choice:last-child",
+  "text": "Night",
+  "from": 520,
+  "to": 643,
+  "cause": {
+   "selector": ".choices",
+   "property": "gap",
+   "value": "44px"
+  },
+  "words": "The last button, Night, falls alone onto a second line because the gaps between the buttons are too wide."
+ },
+ {
+  "file": "c21-rtl-clinic.html",
+  "kind": "hard-to-read",
+  "selector": ".care__fee",
+  "text": "الزيارة الأولى مجانية، ويدفع الإلغاء المتأخر عشرة يورو.",
+  "from": 320,
+  "to": 1440,
+  "cause": {
+   "selector": ".care__fee",
+   "property": "color",
+   "value": "#dfe5ea"
+  },
+  "words": "The sentence about the fee is pale grey on white and can hardly be read."
+ },
+ {
+  "file": "c22-bike-repair.html",
+  "kind": "hard-to-read",
+  "selector": ".panel-night",
+  "text": "Closed on 6 January",
+  "from": 320,
+  "to": 1440,
+  "cause": {
+   "selector": ".panel-night",
+   "property": "background",
+   "value": "#26324a"
+  },
+  "words": "The closing notice is dark text on a dark blue box and can hardly be read."
+ },
+ {
+  "file": "c23-holiday-houses.html",
+  "kind": "stretched",
+  "selector": ".house__photo",
+  "text": "",
+  "from": 320,
+  "to": 1440,
+  "cause": {
+   "selector": ".house__photo",
+   "property": "height",
+   "value": "420px"
+  },
+  "words": "The house pictures are pulled tall and thin; the round sun becomes an egg."
+ },
+ {
+  "file": "c24-choir-portraits.html",
+  "kind": "stretched",
+  "selector": ".member-photo",
+  "text": "",
+  "from": 320,
+  "to": 600,
+  "cause": {
+   "selector": "& .member-photo",
+   "property": "align-self",
+   "value": "stretch"
+  },
+  "words": "The portraits are pulled as tall as the text beside them, so the faces look long and thin."
+ }
+]

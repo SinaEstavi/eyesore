@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saturday market</title>
+<style>
+/* market page, v3 */
+html { box-sizing: border-box; }
+*, *:before, *:after { box-sizing: inherit; }
+body { margin: 0; background: #fffdf7; color: #33261a; font-family: Verdana, Geneva, sans-serif; font-size: 15px; line-height: 1.6; }
+#head { background: #b3261e; color: #fff; padding: 22px 20px; }
+#head h1 { margin: 0; font-size: 26px; line-height: 1.25; }
+#head p { margin: 6px 0 0; }
+.stalls { max-width: 1000px; margin: 0 auto; padding: 24px 20px; display: flex; flex-wrap: wrap; gap: 18px; }
+.stall { flex: 1 1 270px; background: #fff; border: 1px solid #e3d3b8; border-radius: 10px; overflow: hidden; }
+.stall-body { padding: 16px; }
+.stall h2 {
+  margin: 0 0 8px;
+  font-size: 20px;
+  line-height: 1.3;
+  text-indent: -36px;
+}
+.stall p { margin: 0 0 10px; }
+.stall small { display: block; font-size: 13px; color: #6a4d2e; }
+.stripe { height: 8px; background: #d98e04; }
+.stripe.green { background: #3f7d3a; }
+.stripe.blue { background: #2b5f8a; }
+.map { max-width: 1000px; margin: 0 auto; padding: 0 20px 32px; }
+.map h2 { font-size: 20px; }
+.map ol { padding-left: 24px; }
+</style>
+</head>
+<body>
+<div id="head"><h1>Saturday market</h1><p>Church Square, 8 until 13, rain or shine</p></div>
+<div class="stalls">
+  <div class="stall"><div class="stripe"></div><div class="stall-body"><h2>Honey and wax</h2><p>Dark heather honey, candles and soap from the hives behind the school.</p><small>Stall 4, by the fountain</small></div></div>
+  <div class="stall"><div class="stripe green"></div><div class="stall-body"><h2>Greens and roots</h2><p>Whatever came out of the ground this morning. Bring your own bag.</p><small>Stall 7, under the lime tree</small></div></div>
+  <div class="stall"><div class="stripe blue"></div><div class="stall-body"><h2>Smoked fish</h2><p>Trout and mackerel, smoked over alder on Thursday night.</p><small>Stall 11, near the bus stop</small></div></div>
+</div>
+<div class="map"><h2>How to find us</h2><ol><li>Get off at Church Square.</li><li>Follow the smell of coffee.</li><li>Turn left at the red awning.</li></ol></div>
+</body>
+</html>
