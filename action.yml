@@ -1,0 +1,92 @@
+name: eyesore
+description: Check a web page across responsive widths in headless Chrome and pinpoint the exact CSS line behind visible layout defects.
+branding:
+  icon: eye
+  color: red
+inputs:
+  target:
+    description: "URL or local HTML file path to inspect"
+    required: true
+  from:
+    description: "Minimum viewport width in px"
+    default: "320"
+  to:
+    description: "Maximum viewport width in px"
+    default: "1920"
+  only:
+    description: "Comma-separated subset of defect kinds to check"
+    default: ""
+  dark:
+    description: "Inspect with prefers-color-scheme: dark (true/false)"
+    default: "false"
+  all:
+    description: "Include unsure findings (true/false)"
+    default: "false"
+  no-cause:
+    description: "Skip CSS cause bisection (true/false)"
+    default: "false"
+  pause:
+    description: "Extra wait in ms after page load"
+    default: "0"
+  max:
+    description: "Maximum problems per page"
+    default: "20"
+  html:
+    description: "Optional output path for the self-contained red-pen HTML report"
+    default: ""
+  chrome:
+    description: "Optional path to Chrome/Chromium binary"
+    default: ""
+  no-sandbox:
+    description: "Pass --no-sandbox to Chrome (only for trusted pages in containers)"
+    default: "false"
+runs:
+  using: composite
+  steps:
+    - name: Run eyesore
+      shell: bash
+      env:
+        ACTION_PATH: ${{ github.action_path }}
+        INPUT_TARGET: ${{ inputs.target }}
+        INPUT_FROM: ${{ inputs.from }}
+        INPUT_TO: ${{ inputs.to }}
+        INPUT_ONLY: ${{ inputs.only }}
+        INPUT_DARK: ${{ inputs.dark }}
+        INPUT_ALL: ${{ inputs.all }}
+        INPUT_NO_CAUSE: ${{ inputs.no-cause }}
+        INPUT_PAUSE: ${{ inputs.pause }}
+        INPUT_MAX: ${{ inputs.max }}
+        INPUT_HTML: ${{ inputs.html }}
+        INPUT_CHROME: ${{ inputs.chrome }}
+        INPUT_NO_SANDBOX: ${{ inputs.no-sandbox }}
+      run: |
+        node -e '
+          const { spawnSync } = require("node:child_process");
+          const { appendFileSync } = require("node:fs");
+          const { join } = require("node:path");
+          const e = process.env;
+          const truthy = v => /^(1|true|yes)$/i.test(String(v || "").trim());
+          const argv = [
+            join(e.ACTION_PATH, "bin", "eyesore.mjs"),
+            e.INPUT_TARGET,
+            "--from", e.INPUT_FROM || "320",
+            "--to", e.INPUT_TO || "1920",
+            "--pause", e.INPUT_PAUSE || "0",
+            "--max", e.INPUT_MAX || "20",
+          ];
+          if (e.INPUT_ONLY) argv.push("--only", e.INPUT_ONLY);
+          if (truthy(e.INPUT_DARK)) argv.push("--dark");
+          if (truthy(e.INPUT_ALL)) argv.push("--all");
+          if (truthy(e.INPUT_NO_CAUSE)) argv.push("--no-cause");
+          if (e.INPUT_HTML) argv.push("--html", e.INPUT_HTML);
+          if (e.INPUT_CHROME) argv.push("--chrome", e.INPUT_CHROME);
+          if (truthy(e.INPUT_NO_SANDBOX)) argv.push("--no-sandbox");
+          const res = spawnSync(process.execPath, argv, { encoding: "utf8", env: { ...e, NO_COLOR: "1" } });
+          if (res.stdout) process.stdout.write(res.stdout);
+          if (res.stderr) process.stderr.write(res.stderr);
+          if (e.GITHUB_STEP_SUMMARY) {
+            const body = (res.stdout || res.stderr || "").trim();
+            if (body) appendFileSync(e.GITHUB_STEP_SUMMARY, "## eyesore\n\n```text\n" + body + "\n```\n");
+          }
+          process.exit(res.status ?? 2);
+        '

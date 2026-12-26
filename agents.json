@@ -1,0 +1,13 @@
+{
+  "name": "eyesore",
+  "version": "0.1.0",
+  "purpose": "Inspect a web page across responsive widths in local Chrome, describe visible layout defects in words, and isolate the guilty CSS line by live experiment.",
+  "when": ["after editing HTML or CSS", "before calling a UI task done", "when investigating overlaps, clipping, sideways scroll, or mobile layout breakage"],
+  "skill": "skills/eyesore/SKILL.md",
+  "command": "npx github:SinaEstavi/eyesore <url-or-file> --json",
+  "npmCommandPending": "npx eyesore <url-or-file> --json",
+  "requires": { "node": ">=20", "browser": "Chrome, Chromium, Edge, or Brave", "runtimeDependencies": 0, "apiKey": false, "configuration": false },
+  "outputs": ["text", "json", "html"],
+  "rules": ["no-style", "covered", "cut-text", "text-out", "sideways", "text-on-text", "cut-by-screen", "squeezed", "lonely-wrap", "hard-to-read", "stretched", "no-picture", "crooked", "wrong-direction"],
+  "exitCodes": { "0": "nothing looked broken at inspected widths", "1": "one or more visible layout defects found", "2": "could not inspect page (usage error, missing browser, HTTP >= 400, timeout with no findings, or repeated reload)" }
+}

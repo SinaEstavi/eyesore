@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+title: eyesore
+message: "If you use eyesore in your research or engineering evaluation, please cite it as below."
+type: software
+authors:
+  - given-names: Sina
+    family-names: Estavi
+    email: hello@sinaestavi.com
+repository-code: "https://github.com/SinaEstavi/eyesore"
+url: "https://github.com/SinaEstavi/eyesore"
+abstract: >-
+  Zero-dependency visual layout bug finder for web pages and coding agents that
+  sweeps responsive viewport widths in local Chrome, describes 14 classes of
+  visible defects in plain words, and isolates the guilty CSS declaration by
+  live causal ablation.
+keywords:
+  - css
+  - layout
+  - responsive
+  - visual-testing
+  - debugging
+  - coding-agents
+license: MIT
+version: "0.1.0"
+date-released: "2026-12-26"

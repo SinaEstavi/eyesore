@@ -1,0 +1,11 @@
+# eyesore
+
+> Opens a web page across responsive widths in local Chrome, describes 14 classes of visible layout defects in plain words, and proves the guilty CSS file and line by live declaration ablation.
+> Use after changing HTML or CSS and before saying "done".
+> Command: `npx github:SinaEstavi/eyesore <url-or-file> --json` (or `npx eyesore <url-or-file> --json` once published on npm).
+> Exit codes: `0` clean, `1` defects in `findings`, `2` could not inspect (never treat `2` as pass).
+
+- [Agent skill](SKILL.md): when to run, how to read `findings`, `cause`, `why`, `unsure`, and `notSeen`
+- [Machine-readable manifest](agents.json): command, 14 rules, outputs, exit codes
+- [README](README.md): quickstart, options, benchmark, limits
+- [Security](SECURITY.md): silent Chrome profile, local `127.0.0.1` server rules, trust boundary
