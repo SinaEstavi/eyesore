@@ -51,14 +51,19 @@ export async function sweep(page, url, { from = 320, to = 1920, causes = true, p
   const seen = new Map(), notSeen = new Map();
   const at = async w => { await page.width(w); await steady(() => page.run(wait, true, 10000)); };
   const unstyled = () => `__eyesore.unstyled(${JSON.stringify(page.failed)})`;
-  let title, last, missed = "";
+  let title, last, missed = "", reloads = 0;
   for (let i = 0, first = born; i < widths.length; i++) {
     const w = widths[i];
-    if (i && (over() || i >= must.length && Date.now() > end - time / 3)) { missed = `${widths.length - i} of ${widths.length} widths (the time was over)`; widths.length = i; break; } // the last third is for finding the lines
+    if ((i || reloads) && (over() || i >= must.length && Date.now() > end - time / 3)) { missed = `${widths.length - i} of ${widths.length} widths (the time was over)`; widths.length = i; break; } // the last third is for finding the lines
     await at(w);
-    let all, parts; [all, parts, title, last] = await ask(`[[...${unstyled()}, ...__eyesore.look()], __eyesore.unseen(), document.title, location.href]`, false);
+    let all, parts, pageTitle, pageUrl; [all, parts, pageTitle, pageUrl] = await ask(`[[...${unstyled()}, ...__eyesore.look()], __eyesore.unseen(), document.title, location.href]`, false);
     const found = all.filter(f => !only || only.includes(f.rule));
-    if (born > first) { first = born; i = -1; seen.clear(); notSeen.clear(); continue; } // it was loaded again or went somewhere else: from the beginning
+    if (born > first) {
+      if (++reloads > 6) throw new Error(`${url} keeps loading itself again`);
+      if (over()) { missed = `${widths.length - i} of ${widths.length} widths (the time was over)`; widths.length = i; break; }
+      first = born; i = -1; seen.clear(); notSeen.clear(); continue;
+    } // it was loaded again or went somewhere else: from the beginning
+    title = pageTitle; last = pageUrl;
     onLook?.(w, found.length);
     for (const f of found) { if (!seen.has(key(f))) seen.set(key(f), new Map()); seen.get(key(f)).set(w, f); }
     for (const p of parts) if (notSeen.size < 20) notSeen.set(p.selector, p);

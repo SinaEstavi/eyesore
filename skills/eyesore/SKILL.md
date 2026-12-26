@@ -15,14 +15,14 @@ You cannot see the page you just wrote. This tool looks at it for you and answer
 ## How
 
 1. Start the page (dev server), or use the HTML file itself.
-2. Run `eyesore <url or file> --json`. Not installed: `npx github:SinaEstavi/eyesore <url or file> --json`.
+2. Run `eyesore <url or file> --json` (once published on npm: `npx eyesore <url or file> --json`; before npm publication: `npx github:SinaEstavi/eyesore <url or file> --json` or `node bin/eyesore.mjs <url or file> --json` from a checkout).
 3. Exit code 0: nothing looked broken. 1: read `findings`. 2: it could not look; the reason is on stderr. Say so, do not call that a pass. When it says that Chrome closed right after the start, the sandbox you run in does not let a browser start: ask, then run the same command outside of it. If `notSeen` is not empty, say what was not looked at.
 4. For each finding, open `cause.file` at `cause.line`. Without that declaration the problem is gone. This is proven by experiment, but deleting the line is not always the right repair: decide what the line was for, then change its value, or limit it to the widths where it works (`from` and `to` say where it fails).
 5. Run it again. Stop when the exit code is 0, or say which findings you left and why.
 
 ## Fields of a finding
 
-`rule`, `words` (tell the user this sentence), `selector`, `from` and `to` (page widths in px), `cause` (`file`, `line`, `selector`, `css`) or null; then `why` says in one sentence why there is none. `cause.others` lists up to two other lines whose removal also ends the problem: read them before you decide which one to change.
+`rule`, `words` (tell the user this sentence), `selector`, `from` and `to` (page widths in px), `cause` (`file`, `line`, `selector`, `css`) or `null`; when cause search ran and found none, `why` says in one sentence why (with `--no-cause`, or on `no-style` / `no-picture` findings, `why` may be unset). `cause.others` lists up to two other lines whose removal also ends the problem: read them before you decide which one to change.
 
 `unsure` lists what is probably meant that way: something open on purpose (a menu, a cookie banner), what no single CSS line explains, and what was gone at the second look. Mention it only when it fits what the user complained about.
 

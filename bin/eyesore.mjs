@@ -28,7 +28,7 @@ const HELP = `eyesore: finds what looks broken on a web page, says it in words, 
 Exit code: 0 nothing looked broken, 1 something did, 2 could not look.
 It loads the page in the Chrome on this computer, in a new empty profile. Neither eyesore nor Chrome itself calls home;
 the page loads what it always loads.
-It looks at one page for at most 2 minutes (--pause and the screenshots for --html come on top) and then reports what it has.
+It looks at one page with a 90-second budget (--pause and the screenshots for --html come on top) and then reports what it has.
 A file is shown through a small server on 127.0.0.1 that hands out only the web files of its project: the nearest folder
 above it with .git, else the topmost with package.json, else the current folder, else its own. Never hidden files or your home folder.`;
 const KINDS = ["no-style", "covered", "cut-text", "text-out", "sideways", "text-on-text", "cut-by-screen", "squeezed", "lonely-wrap", "hard-to-read", "stretched", "no-picture", "crooked", "wrong-direction"];

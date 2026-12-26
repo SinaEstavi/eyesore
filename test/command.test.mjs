@@ -29,6 +29,8 @@ const PAGES = {
   "/closed-strict": a => { a.setHeader("content-security-policy", `style-src ${other}`); return `<link rel=stylesheet href="${other}/css/x.css">${BODY}`; }, // our readable copy is not allowed here
   "/fonts": () => `<link rel=stylesheet href="${other}/css/fonts.css"><style>.b, .b.b { position: absolute; top: 0; left: 0; width: 300px; height: 200px } .b.b.b { position: absolute; top: 0; left: 0; width: 300px; height: 200px }</style><button>Buy it now</button><div class=b></div>`, // two rules do it together
   "/unstyled": () => `<link rel=stylesheet href="css/gone.css"><link rel=stylesheet href="css/shell.css"><link rel=stylesheet href="css/print.css" media=print><link rel=stylesheet href="${held.dead}/x.css"><p>All is well.</p>`,
+  "/unstyled-import": () => `<style>@import "css/missing-import.css"; @import "css/print-import.css" print;</style><p>All is well.</p>`,
+  "/unstyled-shadow": () => `<x-sheet></x-sheet><x-closed></x-closed><p>All is well.</p><script>customElements.define("x-sheet", class extends HTMLElement { connectedCallback() { this.attachShadow({ mode: "open" }).innerHTML = '<link rel=stylesheet href="css/shadow-gone.css"><link rel=stylesheet href="css/shadow-print.css" media=print><p>Inside</p>'; } }); customElements.define("x-closed", class extends HTMLElement { connectedCallback() { this.attachShadow({ mode: "closed" }).innerHTML = '<link rel=stylesheet href="css/closed-gone.css"><p>Closed</p>'; } });</script>`,
   "/silent": () => null,
   "/resize": () => "<p>Fine.</p><script>onresize = () => { for (;;); }</script>",
   "/trap": () => `<link rel=stylesheet href="/trap.css">${BODY}<script>onload = () => { const i = new Image(); i.onload = () => { for (;;); }; i.src = "/signal.svg"; }</script>`, // hangs as soon as the search for the line begins
@@ -80,6 +82,21 @@ test("a style sheet that did not load is a finding", async () => {
   assert.deepEqual([only.code, ...rules(only)], [1, "no-style"], only.err); assert.equal(text.code, 0, text.out);
 });
 
+test("non-<link> stylesheet failures (@import and shadow-root <link>) emit no-style while ignoring print media", async () => {
+  const [imp, sh] = await Promise.all([run([at + "/unstyled-import", "--json"]), run([at + "/unstyled-shadow", "--json"])]);
+  assert.equal(imp.code, 1, imp.out + imp.err);
+  assert.deepEqual(rules(imp), ["no-style"]);
+  const impWords = json(imp).findings.map(f => f.words).join("\n");
+  assert.match(impWords, /css\/missing-import\.css did not load \(error 404\)/);
+  assert.doesNotMatch(impWords, /print-import\.css/);
+  assert.equal(sh.code, 1, sh.out + sh.err);
+  assert.deepEqual(rules(sh), ["no-style", "no-style"]);
+  const shWords = json(sh).findings.map(f => f.words).join("\n");
+  assert.match(shWords, /css\/shadow-gone\.css did not load \(error 404\)/);
+  assert.match(shWords, /css\/closed-gone\.css did not load \(error 404\)/);
+  assert.doesNotMatch(shWords, /shadow-print\.css/);
+});
+
 test("a file finds the style sheets of its project, from every folder", async () => {
   const page = css => `<!doctype html><title>t</title><link rel=stylesheet href="${css}">${BODY}`;
   tree({ "git/.git/config": "", "git/css/style.css": CSS, "git/pages/up.html": page("../css/style.css"), "pkg/package.json": "{}", "pkg/app/package.json": "{}", "pkg/css/style.css": CSS, "pkg/app/up.html": page("../css/style.css"),
@@ -113,7 +130,7 @@ test("nothing hangs, and what was found before a page hangs is still reported", 
   assert.equal(silent.code, 2); assert.match(silent.err, /did not answer/); assert.equal(resize.code, 2); assert.match(resize.err, /did not answer/);
   assert.equal(trap.code, 1, trap.out + trap.err); const [f] = json(trap).findings;
   assert.equal(f.rule, "covered"); assert.equal(f.cause, null); assert.match(f.why, /time/);
-  assert.match((await run(["--help"])).out, /at most 2 minutes/);
+  assert.match((await run(["--help"])).out, /90-second budget/);
 });
 
 test("the look at one page ends in time; what is open on purpose stays apart; a failed search hides nothing", async () => {
@@ -122,6 +139,10 @@ test("the look at one page ends in time; what is open on purpose stays apart; a 
   try {
     const short = await look((_, v) => v, { time: 1 });
     assert.deepEqual(short.widths, [375]); assert.match(short.notSeen[0].what, /^3 of 4 widths/); assert.equal(short.findings[0].cause, null); assert.match(short.findings[0].why, /time/);
+    let reloadTicks = 0;
+    await assert.rejects(() => look((code, v) => code === "typeof __eyesore === 'object'" && reloadTicks++ > 0 ? false : v, { time: 30000 }), /keeps loading itself again/);
+    let deadlineTicks = 0;
+    await assert.rejects(() => look((code, v) => code === "typeof __eyesore === 'object'" && deadlineTicks++ > 0 ? false : v, { time: 1 }), /took too long/);
     const mark = v => { if (Array.isArray(v)) v.forEach(mark); else if (v?.rule === "covered") v.meant = true; return v; };
     const meant = await look((_, v) => mark(v));
     assert.deepEqual([meant.findings.length, meant.unsure.map(f => f.rule)], [0, ["covered"]]);

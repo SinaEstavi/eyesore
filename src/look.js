@@ -15,7 +15,7 @@
   // A form field called "children" or "matches" hides that member of its form: always ask the prototype.
   const member = (C, name) => { const { get, value } = Object.getOwnPropertyDescriptor(C.prototype, name); return get ? el => get.call(el) : (el, ...given) => value.apply(el, given); };
   const above = member(Node, "parentElement"), nodes = member(Node, "childNodes"), holds = member(Node, "contains"), kids = member(Element, "children"), R = member(Element, "getBoundingClientRect"),
-    is = member(Element, "matches"), within = member(Element, "closest"), attr = member(Element, "getAttribute"), formStyle = member(HTMLElement, "style");
+    is = member(Element, "matches"), within = member(Element, "closest"), attr = member(Element, "getAttribute"), shadow = member(Element, "shadowRoot"), formStyle = member(HTMLElement, "style");
   const style = el => el instanceof HTMLFormElement ? formStyle(el) : el.style;
   const up = el => { // the parent as it is drawn: out of a slot into the component around it
     const p = el.assignedSlot || above(el);
@@ -661,9 +661,49 @@
 
   // ---- what is missing, and what this script does not look into ----------------------------------------------------
   function unstyled(failed) { // style sheets that this screen should have, and that did not load
-    const why = l => failed[l.href.split("#")[0]], empty = l => { try { return !l.sheet?.cssRules.length; } catch { return true; } };
-    return [...document.querySelectorAll("link[rel~=stylesheet i][href]")].filter(l => why(l) && empty(l) && !l.disabled && !l.relList.contains("alternate") && matchMedia(l.media || "all").matches)
-      .map(l => ({ rule: "no-style", el: id(l), other: null, words: `The style sheet ${short(l.getAttribute("href"), 90)} did not load (${why(l)}), so the page is shown without it.`, selector: selector(l), box: null, otherBox: null, more: 0 }));
+    const why = u => failed[u], empty = l => { try { return !l.sheet?.cssRules.length; } catch { return true; } };
+    const cleanUrl = u => String(u || "").split("#")[0];
+    const shownUrl = u => u.startsWith(location.origin + "/") ? u.slice(location.origin.length + 1) : u;
+    const active = new Set(), inactive = new Set(), loaded = new Set(), emitted = new Set(), out = [];
+    const seenSheets = new Set();
+    const visitSheet = (sheet, parentActive = true) => {
+      if (!sheet || seenSheets.has(sheet)) return;
+      seenSheets.add(sheet);
+      const on = parentActive && inUse(sheet), base = sheet.href || document.baseURI;
+      try {
+        const list = sheet.cssRules;
+        if (sheet.href && on && list.length) loaded.add(cleanUrl(sheet.href));
+        for (const r of list) {
+          if (r instanceof CSSImportRule) {
+            let u = ""; try { u = cleanUrl(r.styleSheet?.href || new URL(r.href, base).href); } catch { }
+            const rOn = on && matchMedia(r.media?.mediaText || "all").matches;
+            if (u) (rOn ? active : inactive).add(u);
+            if (r.styleSheet) visitSheet(r.styleSheet, rOn);
+          }
+        }
+      } catch { }
+    };
+    const scanRoot = (root, light) => {
+      for (const l of root.querySelectorAll("link[rel~=stylesheet i][href]")) {
+        const u = cleanUrl(l.href), on = !l.disabled && !l.relList.contains("alternate") && matchMedia(l.media || "all").matches;
+        if (u) (on ? active : inactive).add(u);
+        if (light && u && why(u) && empty(l) && on) {
+          emitted.add(u);
+          out.push({ rule: "no-style", el: id(l), other: null, words: `The style sheet ${short(attr(l, "href"), 90)} did not load (${why(u)}), so the page is shown without it.`, selector: selector(l), box: null, otherBox: null, more: 0 });
+        }
+      }
+      for (const s of [...root.styleSheets, ...(root.adoptedStyleSheets || [])]) visitSheet(s, true);
+      for (const el of root.querySelectorAll("*")) { const sr = shadow(el); if (sr) scanRoot(sr, false); }
+    };
+    scanRoot(document, true);
+    for (const [raw, reason] of Object.entries(failed)) {
+      const u = cleanUrl(raw);
+      if (!u || !reason || emitted.has(u) || loaded.has(u) || (inactive.has(u) && !active.has(u))) continue;
+      emitted.add(u);
+      const name = short(shownUrl(u), 90);
+      out.push({ rule: "no-style", el: null, other: null, words: `The style sheet ${name} did not load (${reason}), so the page is shown without it.`, selector: name, box: null, otherBox: null, more: 0 });
+    }
+    return out;
   }
   function unseen() {
     const big = el => { const r = R(el); return r.width >= 40 && r.height >= 20 && r.right > 0 && r.bottom + scrollY > 0; };
