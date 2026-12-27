@@ -13,7 +13,7 @@ const SHOWN = /^(script|style|image|font|audio|video|track|manifest|worker|share
 const hidden = path => path.split(/[\\/]/).some((p, i, all) => p.startsWith(".") && !(p === ".pnpm" && all[i - 1] === "node_modules")); // also says yes to ".."
 
 const up = folder => folder === dirname(folder) ? [] : [folder, ...up(dirname(folder))]; // the folder and all above it, without the root of the disk
-const id = folder => { const s = statSync(folder); return `${s.dev}:${s.ino}`; }; // the same folder can have several names
+const id = folder => { const s = statSync(folder, { bigint: true }); return `${s.dev}:${s.ino}`; }; // the same folder can have several names
 
 // The file and the folder that its page may load from. This is never the home folder or one above it: the page could read what lies there.
 export function place(given, here = process.cwd()) {

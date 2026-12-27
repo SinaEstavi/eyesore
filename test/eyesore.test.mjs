@@ -128,15 +128,25 @@ test("pages that load themselves again, frames, pictures, sandboxed pages, odd l
     a.writeHead(200, { "content-type": type + "; charset=utf-8", ...more }); a.end(type === "text/html" ? "<!doctype html>" + body : body);
   });
   await new Promise(d => web.listen(0, "127.0.0.1", d));
-  const at = `http://127.0.0.1:${web.address().port}`, own = mkdtempSync(join(tmpdir(), "eyesore-test-"));
-  const hangup = new Promise(done => { const c = execFile(process.execPath, [resolve("bin/eyesore.mjs"), at + "/slow"], { env: { ...process.env, TMPDIR: own } }, () => done(readdirSync(own))); setTimeout(() => c.kill("SIGHUP"), 5000); });
-  const [once, always, frames, svg, sandbox, odd, left] = await Promise.all([cli(at + "/once"), cli(at + "/always"), cli(at + "/frames"), cli(at + "/a.svg"), cli(at + "/sandbox"), cli(at + "/odd", "--json"), hangup]);
-  web.closeAllConnections(); web.close(); rmSync(own, { recursive: true, force: true });
+  const at = `http://127.0.0.1:${web.address().port}`;
+  const hangup = async () => {
+    if (process.platform === "win32") return; // child.kill cannot deliver a console hangup. command.test covers forced termination.
+    const own = mkdtempSync(join(dir, "hangup-"));
+    try {
+      const code = await new Promise(done => {
+        const child = execFile(process.execPath, [resolve("bin/eyesore.mjs"), at + "/slow"], { env: { ...process.env, TMPDIR: own } }, e => { clearTimeout(timer); done(e?.code); });
+        const timer = setTimeout(() => child.kill("SIGHUP"), 5000);
+      });
+      const left = readdirSync(own);
+      assert.equal(code, 129);
+      assert.deepEqual(left.filter(name => name.startsWith("eyesore-")), [], `SIGHUP: left=${JSON.stringify(left)}`);
+    } finally { rmSync(own, { recursive: true, force: true, maxRetries: 8, retryDelay: 150 }); }
+  };
+  const [once, always, frames, svg, sandbox, odd] = await Promise.all([cli(at + "/once"), cli(at + "/always"), cli(at + "/frames"), cli(at + "/a.svg"), cli(at + "/sandbox"), cli(at + "/odd", "--json"), hangup()]).finally(() => { web.closeAllConnections(); web.close(); });
   assert.equal(once.code, 0, once.err); assert.ok(always.code === 0 || /keeps loading itself again/.test(always.err), always.err); // a fast computer sees all of it between two loads
   assert.match(frames.err, /not a normal HTML page/); assert.match(svg.err, /not a normal HTML page/);
   assert.ok(sandbox.code === 0 || sandbox.code === 2, sandbox.err);
   assert.equal(JSON.parse(odd.out)[0].findings[0].rule, "cut-text"); assert.doesNotMatch(odd.out, /[\u007f-\u009f\u202a-\u202e]/);
-  assert.deepEqual(left, [], "the temporary profile was left behind");
   console.log(`always: ${always.err.trim()} | sandbox: exit ${sandbox.code} ${sandbox.err.trim()}`);
 });
 test("the red mark sits on the button, also far down the page", async () => {
