@@ -26,7 +26,7 @@ jobs:
           node-version: "24"
 
       - name: Ensure npm >= 11.5.1 for OIDC Trusted Publishing
-        run: npm install -g npm@latest
+        run: npm install -g npm@11.21.3
 
       - name: Verify git tag matches package.json version
         env:
@@ -45,7 +45,8 @@ jobs:
         run: |
           node -e '
             const { execFileSync } = require("node:child_process");
-            const [pack] = JSON.parse(execFileSync("npm", ["pack", "--dry-run", "--ignore-scripts", "--json"], { encoding: "utf8" }));
+            const parsed = JSON.parse(execFileSync("npm", ["pack", "--dry-run", "--ignore-scripts", "--json"], { encoding: "utf8" }));
+            const pack = Array.isArray(parsed) ? parsed[0] : parsed;
             console.log(`Tarball: ${pack.filename}, ${pack.entryCount} files, ${pack.size} B packed`);
             if (pack.size > 120 * 1024) throw new Error(`Tarball bloat detected: ${pack.size} B > 120 KB`);
             const badImg = pack.files.find(f => /\.(webp|png|jpg|gif)$/i.test(f.path));

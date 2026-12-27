@@ -43,13 +43,17 @@ export async function launch(path, { dark = false, sandbox = true, more = [] } =
   const fail = why => { gone ??= new Error(why); for (const w of waiting.values()) w.reject(gone); waiting.clear(); };
   child.on("error", e => fail(`Chrome did not start: ${e.message}`));
   child.stderr.setEncoding("utf8").on("data", d => { if (!alive) said = (said + d).slice(-4000); }); // it has to be read, or Chrome stops when the pipe is full
-  child.on("exit", () => setImmediate(() => {
+  // A broken pipe can precede stderr. Before the first reply, wait for close to drain it.
+  const disconnected = () => { if (alive) fail("Chrome closed"); };
+  child.on("exit", disconnected);
+  child.stdio[3].on("error", disconnected);
+  child.stdio[4].on("error", disconnected);
+  child.on("close", () => {
     if (alive) return fail("Chrome closed");
     const why = said.split("\n").map(l => l.replace(/^\[[^\]]*\]\s*/, "").trim()).filter(Boolean).at(-1); // its last words, without the time and the place in its code
     fail("Chrome closed right after the start." + (process.getuid?.() === 0 && sandbox ? " As root it needs --no-sandbox, which takes away its own protection: use that only in a container, and for pages you trust."
       : " The sandbox of a coding agent often does not let a browser run: then run this command outside of it, after asking.") + (why ? ` Its last words: ${why.slice(0, 200)}` : ""));
-  }));
-  child.stdio[3].on("error", () => fail("Chrome closed"));
+  });
   child.stdio[4].setEncoding("utf8").on("data", d => {
     const parts = (rest + d).split("\0"); rest = parts.pop();
     for (const p of parts) {

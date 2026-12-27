@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import { existsSync, statSync, writeFileSync } from "node:fs";
+import { constants } from "node:os";
 import { relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
@@ -57,7 +58,8 @@ if (!path) { console.error("eyesore: no Chrome, Chromium, Edge or Brave found. I
 const results = [], servers = new Map();
 let browser, code = 0;
 const stop = async n => { for (const s of servers.values()) s.close(); await browser?.close().catch(() => {}); process.exit(n); };
-for (const [signal, n] of Object.entries({ SIGHUP: 129, SIGINT: 130, SIGQUIT: 131, SIGALRM: 142, SIGTERM: 143 })) process.on(signal, () => stop(n));
+const signals = process.platform === "win32" ? ["SIGHUP", "SIGINT", "SIGBREAK"] : ["SIGHUP", "SIGINT", "SIGQUIT", "SIGALRM", "SIGTERM"];
+for (const signal of signals) process.on(signal, () => stop(128 + constants.signals[signal]));
 process.on("uncaughtException", e => { if (e.code !== "EPIPE") console.error(`eyesore: ${cut(clean(e.message))}`); stop(2); }); // also when nobody reads the output any more
 const open = async t => { // what the person gave: an address or a file
   if (/^https?:\/\//i.test(t)) return { url: t };
