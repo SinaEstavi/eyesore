@@ -132,13 +132,15 @@ test("pages that load themselves again, frames, pictures, sandboxed pages, odd l
   const hangup = async () => {
     if (process.platform === "win32") return; // child.kill cannot deliver a console hangup. command.test covers forced termination.
     const own = mkdtempSync(join(dir, "hangup-"));
-    const code = await new Promise(done => {
-      const child = execFile(process.execPath, [resolve("bin/eyesore.mjs"), at + "/slow"], { env: { ...process.env, TMPDIR: own } }, e => { clearTimeout(timer); done(e?.code); });
-      const timer = setTimeout(() => child.kill("SIGHUP"), 5000);
-    });
-    const left = readdirSync(own);
-    assert.equal(code, 129);
-    assert.deepEqual(left.filter(name => name.startsWith("eyesore-")), [], `SIGHUP: left=${JSON.stringify(left)}`);
+    try {
+      const code = await new Promise(done => {
+        const child = execFile(process.execPath, [resolve("bin/eyesore.mjs"), at + "/slow"], { env: { ...process.env, TMPDIR: own } }, e => { clearTimeout(timer); done(e?.code); });
+        const timer = setTimeout(() => child.kill("SIGHUP"), 5000);
+      });
+      const left = readdirSync(own);
+      assert.equal(code, 129);
+      assert.deepEqual(left.filter(name => name.startsWith("eyesore-")), [], `SIGHUP: left=${JSON.stringify(left)}`);
+    } finally { rmSync(own, { recursive: true, force: true, maxRetries: 8, retryDelay: 150 }); }
   };
   const [once, always, frames, svg, sandbox, odd] = await Promise.all([cli(at + "/once"), cli(at + "/always"), cli(at + "/frames"), cli(at + "/a.svg"), cli(at + "/sandbox"), cli(at + "/odd", "--json"), hangup()]).finally(() => { web.closeAllConnections(); web.close(); });
   assert.equal(once.code, 0, once.err); assert.ok(always.code === 0 || /keeps loading itself again/.test(always.err), always.err); // a fast computer sees all of it between two loads

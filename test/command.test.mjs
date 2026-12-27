@@ -17,7 +17,8 @@ const windows = process.platform === "win32", children = new Map();
 const terminate = child => {
   if (!child.pid || child.exitCode !== null || child.signalCode !== null) return;
   // Stop the tree while the CLI still exists. Its Chrome may hold the test directory open.
-  if (windows && spawnSync("taskkill.exe", ["/T", "/F", "/PID", String(child.pid)], { stdio: "ignore", timeout: 10000 }).status === 0) return;
+  const taskkill = join(process.env.SystemRoot ?? "C:\\Windows", "System32", "taskkill.exe");
+  if (windows && spawnSync(taskkill, ["/T", "/F", "/PID", String(child.pid)], { stdio: "ignore", timeout: 10000 }).status === 0) return;
   child.kill("SIGKILL");
 };
 const start = (args, { cwd, env, limit = 90000 } = {}) => { // a run that hangs is killed: its exit code is then null

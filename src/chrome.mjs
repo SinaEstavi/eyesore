@@ -45,15 +45,21 @@ export async function launch(path, { dark = false, sandbox = true, more = [] } =
   child.stderr.setEncoding("utf8").on("data", d => { if (!alive) said = (said + d).slice(-4000); }); // it has to be read, or Chrome stops when the pipe is full
   // A broken pipe can precede stderr. Before the first reply, wait for close to drain it.
   const disconnected = () => { if (alive) fail("Chrome closed"); };
-  child.on("exit", disconnected);
   child.stdio[3].on("error", disconnected);
   child.stdio[4].on("error", disconnected);
-  child.on("close", () => {
+  const reportExit = () => {
+    if (gone) return;
     if (alive) return fail("Chrome closed");
     const why = said.split("\n").map(l => l.replace(/^\[[^\]]*\]\s*/, "").trim()).filter(Boolean).at(-1); // its last words, without the time and the place in its code
     fail("Chrome closed right after the start." + (process.getuid?.() === 0 && sandbox ? " As root it needs --no-sandbox, which takes away its own protection: use that only in a container, and for pages you trust."
       : " The sandbox of a coding agent often does not let a browser run: then run this command outside of it, after asking.") + (why ? ` Its last words: ${why.slice(0, 200)}` : ""));
+  };
+  let fallback;
+  child.on("exit", () => {
+    if (alive) disconnected();
+    else fallback = setTimeout(reportExit, 250).unref(); // an updater may keep stderr open
   });
+  child.on("close", () => { clearTimeout(fallback); reportExit(); });
   child.stdio[4].setEncoding("utf8").on("data", d => {
     const parts = (rest + d).split("\0"); rest = parts.pop();
     for (const p of parts) {
@@ -141,8 +147,13 @@ export async function launch(path, { dark = false, sandbox = true, more = [] } =
       const over = new Promise(done => child.once("exit", done)), late = new Promise(done => { clock = setTimeout(done, 3000); });
       send("Browser.close").catch(() => {});
       await Promise.race([over, late]); clearTimeout(clock);
-      if (runs()) child.kill("SIGKILL");
+      if (runs()) {
+        const taskkill = join(process.env.SystemRoot ?? "C:\\Windows", "System32", "taskkill.exe");
+        if (process.platform !== "win32" || spawnSync(taskkill, ["/T", "/F", "/PID", String(child.pid)], { stdio: "ignore", timeout: 10000 }).status !== 0) child.kill("SIGKILL");
+      }
     }
+    for (const pipe of [child.stderr, child.stdio[3], child.stdio[4]]) pipe?.destroy();
+    child.unref?.();
     rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
     tidy();
   }
