@@ -131,7 +131,7 @@ The one it missed in the first run (text in five narrow columns) was then added 
 - Style sheets from another address are read through the browser. Where the security rules of the page forbid that, the problem is still reported, with the name of the style sheet instead of the line.
 - It sees the page once nothing has changed for a moment, after 5 seconds at most. It does not click, go through steps, or log in. If the address leads somewhere else, such as a login page, it says so.
 - It does not look inside iframes and web components (shadow roots), and names the ones it left out (failed stylesheets inside shadow roots still emit `no-style`). A page sent with the `sandbox` security header cannot be looked at at all: exit code 2.
-- Tried on macOS with Chrome and Node 26. Windows and Linux are written for, not tried yet.
+- Developed on macOS with Chrome and verified in CI across macOS, Linux (Ubuntu), and Windows on Node 20 and Node 24.
 - Pictures made of page elements and cropped on purpose can still be reported as cut text.
 
 ## Options
